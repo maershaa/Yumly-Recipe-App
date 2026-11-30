@@ -31,7 +31,6 @@ const LogInForm = () => {
         />
       </label>
       {showEmailError && <FieldErrorMessage errorMessage={emailError} />}
-
       <label>
         Password
         <input
@@ -56,6 +55,12 @@ const LogInForm = () => {
         spanText={'New to Yumly?'}
         linkText={'Create an account'}
         to={'/auth/register'}
+      ></RedirectComponent>
+
+      <RedirectComponent
+        spanText={'Forgot your password?'}
+        linkText={'Reset password'}
+        to={'/auth/reset-password'}
       ></RedirectComponent>
     </Form>
   );

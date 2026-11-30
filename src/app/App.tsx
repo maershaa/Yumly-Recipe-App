@@ -11,6 +11,8 @@ const HomePage = lazy(() => import('@/pages/HomePage'));
 const RegisterPage = lazy(() => import('@/pages/RegisterPage'));
 const LoginPage = lazy(() => import('@/pages/LoginPage'));
 const VerifyEmailPage = lazy(() => import('@/pages/VerifyEmailPage'));
+const ResetPasswordPage = lazy(() => import('@/pages/ResetPasswordPage'));
+// const UpdatePasswordPage = lazy(() => import('@/pages/UpdatePasswordPage'));
 
 const RecipesPage = lazy(() => import('@/pages/RecipesPage'));
 const RecipeDetailsPage = lazy(() => import('@/pages/RecipeDetailsPage'));
@@ -55,6 +57,8 @@ function App() {
             <Route path="login" element={<LoginPage />} />
             <Route path="register" element={<RegisterPage />} />
             <Route path="verify-email" element={<VerifyEmailPage />} />
+            <Route path="reset-password" element={<ResetPasswordPage />} />
+            {/* <Route path="update-password" element={<UpdatePasswordPage />} /> */}
           </Route>
 
           {/* Private Routes Group */}
