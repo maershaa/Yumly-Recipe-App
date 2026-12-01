@@ -10,13 +10,14 @@ import {
   InfoCard,
 } from './AccountSettings.styled';
 import { ThemeButton } from '@/components/ui';
-import { getErrorMessage } from '@/utils';
+// import { getErrorMessage } from '@/utils';
 
-import { requestPasswordReset } from '@/features/user/api';
+// import { requestPasswordReset } from '@/features/user/api';
 import { useAppSelector } from '@/app/redux/hooks';
 import { selectUser } from '@/app/redux/auth/selectors';
 
 import { toast } from 'sonner';
+import { useNavigate } from 'react-router-dom';
 
 export const AccountSettings = () => {
   const context = useContext(ThemeContext);
@@ -25,20 +26,25 @@ export const AccountSettings = () => {
   const { theme, toggleTheme } = context;
   const { email: userEmail } = useAppSelector(selectUser);
 
+  const navigate = useNavigate();
+
   const handleResetPassword = async () => {
-    try {
-      await requestPasswordReset(userEmail);
-      toast.success(
-        'If an account exists for this email, we have already sent a password reset email.',
-      );
-      // navigate('/');
-    } catch (error) {
-      const message = getErrorMessage(error);
-      console.error('Something went wrong:', message);
-      toast.error(
-        'Something went wrong. Try reset your password again later. ',
-      );
-    }
+    navigate('/update-password'); //!проблема в том что это маршут открытый только для тех кто не залогинен. то есть надо сделать разлогинивание и потом перейти сюда
+
+    //? Зачем отправлять пользователю письмо если можно переопределить пароль.
+    // try {
+    //   await requestPasswordReset(userEmail);
+    //   toast.success(
+    //     'If an account exists for this email, we have already sent a password reset email.',
+    //   );
+    //   // navigate('/');
+    // } catch (error) {
+    //   const message = getErrorMessage(error);
+    //   console.error('Something went wrong:', message);
+    //   toast.error(
+    //     'Something went wrong. Try reset your password again later. ',
+    //   );
+    // }
   };
   return (
     <AccountSettingsSection>
