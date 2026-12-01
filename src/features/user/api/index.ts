@@ -1,2 +1,3 @@
 export { getUserInfo } from './getUserInfo';
-export { requestPasswordReset } from './requestPasswordReset';
+export { sendPasswordResetEmail } from './sendPasswordResetEmail';
+export { updatePassword } from './updatePassword';

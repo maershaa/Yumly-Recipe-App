@@ -2,7 +2,7 @@ import { Form, RedirectComponent, FieldErrorMessage } from '@/components';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import { requestPasswordReset } from '@/features/user/api';
+import { sendPasswordResetEmail } from '@/features/user/api';
 import { getErrorMessage } from '@/utils';
 
 import type { ChangeEvent, SubmitEvent } from 'react';
@@ -39,11 +39,13 @@ const ResetPasswordPage = () => {
     if (!emailValid) return;
 
     try {
-      await requestPasswordReset(userEmail.trim());
+      await sendPasswordResetEmail(userEmail.trim());
       toast.success(
         'If an account exists for this email, we have already sent a password reset email.',
       );
-      // navigate('/');
+
+      setUserEmail('');
+      // navigate('/'); //! перенаправить а для этого сделать еще одну страницу с текстом что типа письмо на почте вместо toast. у нас есть похожая страничка уже VerifyEmail но там же другой маршрут. может сделать страницу переиспользуемой но тогда какой маршрут чтобы подходило под все.
     } catch (error) {
       const message = getErrorMessage(error);
       console.error('Something went wrong:', message);

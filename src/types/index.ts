@@ -27,6 +27,12 @@ export type {
 } from './form-auth-registration';
 
 export type {
+  updatePasswordFormState,
+  updatePasswordFormTouched,
+  updatePasswordFormErrors,
+} from './form-auth-recover-password';
+
+export type {
   CreateRecipePayload,
   UpdateRecipePayload,
 } from './recipe-payload';

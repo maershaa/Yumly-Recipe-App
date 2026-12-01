@@ -7,7 +7,6 @@ import {
   CallToAction,
 } from '@/features/recipes/components/home';
 
-import UserProfilePage from './UserProfilePage';
 const HomePage = () => {
   return (
     <div>
@@ -16,7 +15,6 @@ const HomePage = () => {
       <SmartRecommendations />
       <Statistics />
       <ChefQuotes />
-
       <CallToAction />
     </div>
   );
