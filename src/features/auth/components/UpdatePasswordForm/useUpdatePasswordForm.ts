@@ -1,7 +1,6 @@
 import { useState } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
-import { supabase } from '@/supabase/supabaseClient';
 
 import { selectUser } from '@/app/redux/auth/selectors';
 import { useAppSelector } from '@/app/redux/hooks';
@@ -36,9 +35,6 @@ export const useUpdatePasswordForm = () => {
     validateUpdatePasswordForm(updatePasswordForm);
 
   const navigate = useNavigate();
-  const location = useLocation();
-
-  const isSettingsFlow = location.state?.from === 'settings'; // показывает перешел ли пользователь из настроек своего профиля
 
   const handleFormChange = (evt: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = evt.target;
@@ -66,16 +62,8 @@ export const useUpdatePasswordForm = () => {
 
     try {
       await updatePassword(updatePasswordForm.password);
-
-      if (isSettingsFlow) {
-        toast.success('Password successfully updated!');
-        navigate(`/${userName}`); //Если пользователь перешел из настроек своего профиля то возвращаем пользователя в его профиль
-      } else {
-        toast.info(
-          'Password successfully updated! Please log in with your new password.',
-        );
-        navigate('/auth/login'); //Если пользователь перешел из письма для сброса пароля с почты то отправляем пользователя на страницу входа
-      }
+      toast.success('Password successfully updated!');
+      navigate(`/${userName}`);
     } catch (error) {
       const message = getErrorMessage(error);
       console.error('Failed to update password:', message);
