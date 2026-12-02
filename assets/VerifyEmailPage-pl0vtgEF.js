@@ -1,1 +1,0 @@
-import{q as e}from"./index-CttNOMYp.js";import{t}from"./components-4IkaoWKd.js";var n=e(),r=()=>(0,n.jsx)(t,{});export{r as default};
