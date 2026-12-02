@@ -1,0 +1,49 @@
+import{D as e,E as t,K as n,O as r,Q as i,R as a,U as o,c as s,i as c,nt as l,o as u,q as d,r as f,t as p,tt as m,w as h}from"./index-BFXQ2dTf.js";import{t as g}from"./api-B_ElNHIT.js";var _=e=>e.trim().length>=3,v=e=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e),y=e=>e.length>=6,b=(e,t)=>e===t,x=e=>{let t=_(e.userName),n=v(e.email),r=y(e.password),i=b(e.password,e.confirmPassword);return{isFormValid:t&&n&&r&&i,errors:{userName:t?``:`Name must be at least 3 characters long.`,email:n?``:`Enter your email in the format name@google.com`,password:r?``:`Password must be at least 6 characters long.`,confirmPassword:i?``:`Passwords are different`}}},S=e=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e),C=e=>e.length>=6,w=e=>{let t=S(e.email),n=C(e.password);return{isFormValid:t&&n,errors:{email:t?``:`Enter your email in the format name@google.com`,password:n?``:`Password must be at least 6 characters long.`}}},T=e=>e.length>=6,E=(e,t)=>e===t,D=e=>{let t=T(e.password),n=E(e.password,e.confirmPassword);return{isFormValid:t&&n,errors:{password:t?``:`Password must be at least 6 characters long.`,confirmPassword:n?``:`Passwords are different`}}},O=l(m(),1),k={email:!1,password:!1},A=()=>{let n={email:``,password:``},[r,a]=(0,O.useState)(n),[s,c]=(0,O.useState)(k),l=f(),u=i(),{isFormValid:d,errors:p}=w(r),{email:m,password:h}=p,{email:g,password:_}=s;return{loginForm:r,isFormValid:d,showEmailError:m&&g,emailError:m,showPasswordError:h&&_,passwordError:h,handleFormChange:e=>{let{name:t,value:n}=e.target;a(e=>({...e,[t]:n}))},handleInputBlur:e=>{let{name:t}=e.target;c(e=>({...e,[t]:!0}))},handleSignIn:async i=>{if(i.preventDefault(),!d)return;let s={email:r.email.trim(),password:r.password};try{await l(e(s)).unwrap(),a(n),u(`/my-recipes`),t.success(`You are successfully logged in`)}catch(e){let n=o(e);console.error(`Login failed:`,n),n===`Email not confirmed`?t.error(`Please confirm your email before logging in.`):n===`Invalid login credentials`?t.error(`Invalid email or password.`):t.error(`Failed to log in. Please try again.`)}}}},j=d(),M=()=>{let{loginForm:e,isFormValid:t,showEmailError:n,emailError:r,showPasswordError:i,passwordError:a,handleFormChange:o,handleInputBlur:c,handleSignIn:l}=A();return(0,j.jsxs)(h,{title:`Sign in to Yumly`,handleSubmit:l,children:[(0,j.jsxs)(`label`,{children:[`Email`,(0,j.jsx)(`input`,{type:`email`,name:`email`,placeholder:`example@gmail.com`,onChange:o,onBlur:c,value:e.email,required:!0,className:n?`invalid`:``,autoComplete:`email`})]}),n&&(0,j.jsx)(s,{errorMessage:r}),(0,j.jsxs)(`label`,{children:[`Password`,(0,j.jsx)(`input`,{type:`password`,name:`password`,onChange:o,onBlur:c,value:e.password,required:!0,minLength:6,className:i?`invalid`:``,autoComplete:`current-password`})]}),i&&(0,j.jsx)(s,{errorMessage:a}),(0,j.jsx)(`button`,{type:`submit`,disabled:!t,children:`Sign in`}),(0,j.jsx)(p,{spanText:`New to Yumly?`,linkText:`Create an account`,to:`/auth/register`}),(0,j.jsx)(p,{spanText:`Forgot your password?`,linkText:`Reset password`,to:`/auth/reset-password`})]})},N={userName:!1,email:!1,password:!1,confirmPassword:!1},P=()=>{let e={userName:``,email:``,password:``,confirmPassword:``},[n,a]=(0,O.useState)(e),[s,c]=(0,O.useState)(N),{isFormValid:l,errors:u}=x(n),d=i(),p=f(),m=e=>{let{name:t,value:n}=e.target;a(e=>({...e,[t]:n}))},{userName:h,email:g,password:_,confirmPassword:v}=u,{userName:y,email:b,password:S,confirmPassword:C}=s;return{registrationForm:n,handleFormChange:m,showUserNameError:h&&y,userNameError:h,showEmailError:g&&b,emailError:g,showPasswordError:_&&S,passwordError:_,showConfirmPasswordError:v&&C,confirmPasswordError:v,canSubmit:l&&C,handleSubmit:async i=>{if(i.preventDefault(),!l)return;let s={userName:n.userName.trim(),email:n.email.trim(),password:n.password};try{await p(r(s)).unwrap(),a(e),d(`/auth/verify-email`)}catch(e){console.error(`Failed to register user:`,o(e)),t.error(`Failed to create your account. Please try again.`)}},handleInputBlur:e=>{let{name:t}=e.target;c(e=>({...e,[t]:!0}))}}},F=()=>{let{registrationForm:e,handleFormChange:t,showUserNameError:n,userNameError:r,showEmailError:i,emailError:a,showPasswordError:o,passwordError:c,showConfirmPasswordError:l,confirmPasswordError:u,canSubmit:d,handleSubmit:f,handleInputBlur:m}=P();return(0,j.jsxs)(h,{title:`Join Yumly & Start Cooking`,handleSubmit:f,children:[(0,j.jsxs)(`label`,{children:[`Login`,(0,j.jsx)(`input`,{type:`text`,name:`userName`,onChange:t,onBlur:m,value:e.userName,required:!0,className:n?`invalid`:``,autoComplete:`username`})]}),n&&(0,j.jsx)(s,{errorMessage:r}),(0,j.jsxs)(`label`,{children:[`Email`,(0,j.jsx)(`input`,{type:`email`,name:`email`,placeholder:`example@gmail.com`,onChange:t,onBlur:m,value:e.email,required:!0,className:i?`invalid`:``,autoComplete:`email`})]}),i&&(0,j.jsx)(s,{errorMessage:a}),(0,j.jsxs)(`label`,{children:[`Password`,(0,j.jsx)(`input`,{type:`password`,name:`password`,onChange:t,onBlur:m,value:e.password,required:!0,minLength:6,className:o?`invalid`:``,autoComplete:`new-password`})]}),o&&(0,j.jsx)(s,{errorMessage:c}),(0,j.jsxs)(`label`,{children:[`Confirm password`,(0,j.jsx)(`input`,{type:`password`,name:`confirmPassword`,onChange:t,onBlur:m,value:e.confirmPassword,required:!0,minLength:6,className:l?`invalid`:``,autoComplete:`new-password`})]}),l&&(0,j.jsx)(s,{errorMessage:u}),(0,j.jsx)(`button`,{type:`submit`,disabled:!d,children:`Create account`}),(0,j.jsx)(p,{spanText:`Already have an account?`,linkText:`Sign in`,to:`/auth/login`})]})},I=n.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+
+  padding: 60px 20px;
+  margin: 0 auto;
+  text-align: center;
+  width: 100%;
+  max-width: 740px;
+
+  h1 {
+    margin: 0 0 8px;
+    font-size: 2rem;
+    font-weight: 700;
+    color: ${({theme:e})=>e.colors.textPrimary};
+  }
+
+  div {
+    background-color: ${({theme:e})=>e.colors.surface};
+
+    width: 84px;
+    height: 84px;
+    border-radius: ${({theme:e})=>e.radii.rounded};
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    border: 1px solid ${({theme:e})=>e.colors.border};
+
+    svg {
+      color: ${({theme:e})=>e.colors.accent};
+      opacity: 0.6;
+    }
+  }
+
+  p {
+    margin: 0 0 8px;
+    font-size: 1.5rem;
+    line-height: 1.5;
+    color: ${({theme:e})=>e.colors.textSecondary};
+  }
+
+  span {
+    font-weight: 700;
+  }
+`;function L(e){return a({tag:`svg`,attr:{viewBox:`0 0 1024 1024`},child:[{tag:`path`,attr:{d:`M1023.31 473.296c-1.36-11.312-5.614-21.713-12.095-30.465h.16l-.88-.88c-3.28-4.32-7.12-8.128-11.408-11.504L581.807 27.04c-36.223-36.223-99.504-36.288-135.776 0L28.815 427.295c-9.024 8.4-28.88 31.09-28.88 53.345v479.52c0 35.184 28.816 64 64 64h896c35.183 0 64-28.816 64-64V481.904c.223-2.88-.065-5.76-.625-8.607zM269.794 726.335L63.938 915.902V544.718zm65.775 26.384c2.288-1.52 4.465-3.248 6.37-5.408.367-.416.623-.912.96-1.344l141.167-130c7.248-5.84 15.84-8.912 24.88-8.912 9.184 0 18.367 3.216 24.527 8l383.6 345.104H110.337zm421.889-22.161l202.48-179.696v361.84zm-653.68-287.729L491.279 72.285c6.064-6.032 14.097-9.376 22.625-9.376 8.56 0 16.592 3.344 22.656 9.376l361.376 344.352h-.975l54.896 55.792-242.304 215.04-135.248-121.664c-37.68-29.536-91.775-30.816-131.68 1.376L317.121 682.765 75.33 469.421l26.992-26.592h1.456z`},child:[]}]})(e)}var R=()=>(0,j.jsxs)(I,{children:[(0,j.jsx)(`div`,{children:(0,j.jsx)(L,{size:32})}),(0,j.jsx)(`h1`,{children:`Check your email`}),(0,j.jsx)(`p`,{children:`We've sent a confirmation email.`}),(0,j.jsxs)(`p`,{children:[`Open your inbox and`,(0,j.jsx)(`span`,{children:` click the verification link `}),`before signing in.`]}),(0,j.jsxs)(`p`,{children:[`If you don't see the email, check your `,(0,j.jsx)(`span`,{children:`Spam`}),` folder.`]}),(0,j.jsx)(p,{to:`/auth/login`,linkText:`Move to Sign In`})]}),z={password:!1,confirmPassword:!1},B=()=>{let{name:e}=c(u),[n,r]=(0,O.useState)({password:``,confirmPassword:``}),[a,s]=(0,O.useState)(z),{isFormValid:l,errors:d}=D(n),f=i(),p=e=>{let{name:t,value:n}=e.target;r(e=>({...e,[t]:n}))},{password:m,confirmPassword:h}=d,{password:_,confirmPassword:v}=a;return{updatePasswordForm:n,handleFormChange:p,showPasswordError:m&&_,passwordError:m,showConfirmPasswordError:h&&v,confirmPasswordError:h,isFormValid:l,handleChangePassword:async r=>{if(r.preventDefault(),l)try{await g(n.password),t.success(`Password successfully updated!`),f(`/${e}`)}catch(e){let n=o(e);console.error(`Failed to update password:`,n),t.error(n||`Failed to update password. Please try again.`)}},handleInputBlur:e=>{let{name:t}=e.target;s(e=>({...e,[t]:!0}))}}},V=()=>{let{updatePasswordForm:e,handleFormChange:t,showPasswordError:n,passwordError:r,showConfirmPasswordError:i,confirmPasswordError:a,isFormValid:o,handleChangePassword:c,handleInputBlur:l}=B();return(0,j.jsxs)(h,{title:`Set a new password`,handleSubmit:c,children:[(0,j.jsx)(`p`,{children:`Create a new, strong password that you don’t use for other websites`}),(0,j.jsxs)(`label`,{children:[`Password`,(0,j.jsx)(`input`,{type:`password`,name:`password`,onChange:t,onBlur:l,value:e.password,required:!0,minLength:6,className:n?`invalid`:``,autoComplete:`new-password`})]}),n&&(0,j.jsx)(s,{errorMessage:r}),(0,j.jsxs)(`label`,{children:[`Confirm password`,(0,j.jsx)(`input`,{type:`password`,name:`confirmPassword`,onChange:t,onBlur:l,value:e.confirmPassword,required:!0,minLength:6,className:i?`invalid`:``,autoComplete:`new-password`})]}),i&&(0,j.jsx)(s,{errorMessage:a}),(0,j.jsxs)(`button`,{type:`submit`,disabled:!o,children:[`Update password`,` `]}),(0,j.jsx)(p,{spanText:`New to Yumly?`,linkText:`Create an account`,to:`/auth/register`}),(0,j.jsx)(p,{spanText:`Remember password?`,linkText:`Sign in`,to:`/auth/login`})]})};export{M as i,R as n,F as r,V as t};

@@ -1,1 +1,0 @@
-import{q as e}from"./index-QHVAFevH.js";import{t}from"./components-BgDnRjc8.js";var n=e(),r=()=>(0,n.jsx)(`div`,{children:(0,n.jsx)(t,{})});export{r as default};
