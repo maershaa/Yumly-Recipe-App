@@ -1,0 +1,1 @@
+import{p as e,q as t}from"./index-Bd0uNW9I.js";var n=t(),r=()=>(0,n.jsx)(e,{});export{r as default};

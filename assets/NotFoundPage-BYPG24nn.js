@@ -1,1 +1,0 @@
-import{p as e,q as t}from"./index-BFXQ2dTf.js";var n=t(),r=()=>(0,n.jsx)(e,{});export{r as default};

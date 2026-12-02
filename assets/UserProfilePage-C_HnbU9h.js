@@ -1,4 +1,4 @@
-import{F as e,J as t,K as n,R as r,Y as i,_ as a,f as o,g as s,i as c,nt as l,o as u,q as d,s as f,tt as p}from"./index-BFXQ2dTf.js";import{i as m,n as h}from"./md-Df9v2oWf.js";import{r as g}from"./api-B_ElNHIT.js";var _=n.header`
+import{F as e,J as t,K as n,R as r,Y as i,_ as a,f as o,g as s,i as c,nt as l,o as u,q as d,s as f,tt as p}from"./index-Bd0uNW9I.js";import{i as m,n as h}from"./md-4NGysEhJ.js";import{r as g}from"./api-CxNOVGu4.js";var _=n.header`
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -253,7 +253,7 @@ import{F as e,J as t,K as n,R as r,Y as i,_ as a,f as o,g as s,i as c,nt as l,o 
       }
     }
   }
-`,E=({userRecipesQty:e,userFavoritesRecipesQty:t,userRecipesRating:n})=>(0,S.jsxs)(w,{children:[(0,S.jsx)(T,{children:(0,S.jsxs)(i,{to:`/my-recipes`,className:`info`,children:[(0,S.jsx)(o,{}),(0,S.jsx)(`h3`,{children:`My Recipes`}),(0,S.jsx)(`h2`,{children:e}),(0,S.jsx)(m,{className:`nextSvg`})]})}),(0,S.jsx)(T,{children:(0,S.jsxs)(i,{to:`/my-recipes/favorites`,className:`info`,children:[(0,S.jsx)(h,{}),(0,S.jsx)(`h3`,{children:`Favorites`}),(0,S.jsx)(`h2`,{children:t}),(0,S.jsx)(m,{className:`nextSvg`})]})}),(0,S.jsx)(T,{children:(0,S.jsxs)(`div`,{className:`info`,children:[(0,S.jsx)(a,{}),(0,S.jsx)(`h3`,{children:`Recipe Likes`}),(0,S.jsx)(`h2`,{children:n})]})})]}),D=n.section`
+`,E=({userRecipesQty:e,userFavoritesRecipesQty:t,userRecipesRating:n})=>(0,S.jsxs)(w,{children:[(0,S.jsx)(T,{children:(0,S.jsxs)(i,{to:`/my-recipes`,className:`info`,children:[(0,S.jsx)(o,{"aria-hidden":`true`}),(0,S.jsx)(`h3`,{children:`My Recipes`}),(0,S.jsx)(`h2`,{children:e}),(0,S.jsx)(m,{className:`nextSvg`,"ria-hidden":`true`})]})}),(0,S.jsx)(T,{children:(0,S.jsxs)(i,{to:`/my-recipes/favorites`,className:`info`,children:[(0,S.jsx)(h,{"ria-hidden":`true`}),(0,S.jsx)(`h3`,{children:`Favorites`}),(0,S.jsx)(`h2`,{children:t}),(0,S.jsx)(m,{className:`nextSvg`,"ria-hidden":`true`})]})}),(0,S.jsx)(T,{children:(0,S.jsxs)(`div`,{className:`info`,children:[(0,S.jsx)(a,{"ria-hidden":`true`}),(0,S.jsx)(`h3`,{children:`Recipe Likes`}),(0,S.jsx)(`h2`,{children:n})]})})]}),D=n.section`
   margin-top: 70px;
 
   display: flex;
