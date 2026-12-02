@@ -22,7 +22,7 @@ const MainContent = ({ ingredients, instructions, tips }: MainContentProps) => {
     <MainContentGrid>
       <InfoCard className="ingredientsAndTips">
         <h3>
-          <FaShoppingBasket />
+          <FaShoppingBasket aria-hidden="true" />
           Ingredients
         </h3>
         <IngredientsList>
@@ -37,14 +37,14 @@ const MainContent = ({ ingredients, instructions, tips }: MainContentProps) => {
           ))}
         </IngredientsList>
         <p className="tips">
-          <HiOutlineLightBulb />
+          <HiOutlineLightBulb aria-hidden="true" />
           <span>{tips} </span>
         </p>
       </InfoCard>
 
       <InfoCard className="preparingSteps">
         <h3>
-          <GiCook />
+          <GiCook aria-hidden="true" />
           Instructions
         </h3>
         <StepsList>

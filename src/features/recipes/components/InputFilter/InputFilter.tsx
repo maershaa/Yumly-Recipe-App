@@ -20,7 +20,7 @@ const InputFilter = ({
   return (
     <InputWrapper>
       <SearchIcon>
-        <FiSearch size={18} />
+        <FiSearch size={18} aria-hidden="true" />
       </SearchIcon>
 
       <Input

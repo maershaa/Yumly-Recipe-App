@@ -6,7 +6,7 @@ const VerifyEmail = () => {
   return (
     <VerifyEmailWrapper>
       <div>
-        <SlEnvelopeOpen size={32} />
+        <SlEnvelopeOpen size={32} aria-hidden="true" />
       </div>
       <h1>Check your email</h1>
 

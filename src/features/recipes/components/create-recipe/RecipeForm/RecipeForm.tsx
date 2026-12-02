@@ -146,7 +146,7 @@ const RecipeForm = ({
         $variant="submit"
         disabled={!isFormValid || isSubmitting}
       >
-        <FaUtensils />
+        <FaUtensils aria-hidden="true" />
         {submitButtonText}
       </GeneralBtn>
     </Form>

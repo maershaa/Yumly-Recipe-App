@@ -10,7 +10,7 @@ const NoRecipesFound = () => {
   return (
     <Container>
       <IconWrapper>
-        <LuSearchX />
+        <LuSearchX aria-hidden="true" />
       </IconWrapper>
       <Title>No recipes found</Title>
       <Description>

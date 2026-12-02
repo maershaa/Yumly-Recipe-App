@@ -20,7 +20,7 @@ const ErrorMessage = ({
   return (
     <ErrorContainer>
       <IconWrapper>
-        <FaClapperboard size={32} />
+        <FaClapperboard size={32} aria-hidden="true" />
       </IconWrapper>
       <Title>Something went wrong</Title>
       <MessageText>{message}</MessageText>

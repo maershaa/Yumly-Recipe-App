@@ -47,7 +47,7 @@ const MobileNavigation = ({
             onClick={handleBurgerMenuClick}
             aria-label="Open navigation"
           >
-            <RxHamburgerMenu />
+            <RxHamburgerMenu aria-hidden="true" />
           </button>
         </BurgerMenu>
       ) : (
@@ -57,7 +57,7 @@ const MobileNavigation = ({
             onClick={handleCloseBurgerMenu}
             aria-label="Close navigation"
           >
-            <IoMdClose />
+            <IoMdClose aria-hidden="true" />
           </button>
 
           <Logo />

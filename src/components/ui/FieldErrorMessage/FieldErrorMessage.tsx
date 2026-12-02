@@ -8,7 +8,7 @@ interface FieldErrorMessageProps {
 const FieldErrorMessage = ({ errorMessage }: FieldErrorMessageProps) => {
   return (
     <ErrorMessage>
-      <HiOutlineLightBulb size={28} />
+      <HiOutlineLightBulb size={28} aria-hidden="true" />
       <span>{errorMessage} </span>
     </ErrorMessage>
   );

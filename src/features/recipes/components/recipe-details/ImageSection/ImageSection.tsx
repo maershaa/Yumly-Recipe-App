@@ -1,9 +1,11 @@
 import { ImgWrapper, ToggleFavoriteBtn } from './ImageSection.styled';
 import { noImgPlaceholder } from '@/assets/images';
+import { toast } from 'sonner';
+
 import { AiOutlineClockCircle } from 'react-icons/ai';
 import { MdFavorite, MdFavoriteBorder } from 'react-icons/md';
 import { BsPerson } from 'react-icons/bs';
-import { toast } from 'sonner';
+
 import {
   addRecipeToFavorites,
   removeRecipeFromFavorites,
@@ -94,17 +96,17 @@ const ImageSection = ({
       </ToggleFavoriteBtn>
       <div className="badgesWrapper">
         <span className="badge">
-          <AiOutlineClockCircle />
+          <AiOutlineClockCircle aria-hidden="true" />
           {cooking_time}
         </span>
 
         <span className="badge">
-          <BsPerson />
+          <BsPerson aria-hidden="true" />
           {servings} servings
         </span>
 
         <span className="badge">
-          <MdFavoriteBorder />
+          <MdFavoriteBorder aria-hidden="true" />
           {likes} likes
         </span>
       </div>

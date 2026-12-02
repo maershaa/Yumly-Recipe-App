@@ -22,11 +22,11 @@ const Hero = () => {
 
         <ButtonsGroup>
           <StyledLink className="green" to={'/recipes'}>
-            <FiCompass size={32} />
+            <FiCompass size={32} aria-hidden="true" />
             Explore Recipes
           </StyledLink>
           <StyledLink className="orange" to={'/my-recipes/new'}>
-            <FiPlusCircle size={32} />
+            <FiPlusCircle size={32} aria-hidden="true" />
             Create Recipe
           </StyledLink>
         </ButtonsGroup>

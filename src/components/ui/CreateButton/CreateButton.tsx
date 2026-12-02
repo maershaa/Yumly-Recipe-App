@@ -11,7 +11,7 @@ const CreateButton = ({ onClick, btnText }: CreateButtonProps) => {
   return (
     <Wrapper>
       <Button type="button" aria-label={btnText} onClick={onClick}>
-        <FiPlus size={22} />
+        <FiPlus size={22} aria-hidden="true" />
       </Button>
 
       <Tooltip text={btnText}></Tooltip>

@@ -38,8 +38,7 @@ const SummarySection = ({
 }: SummarySectionProps) => {
   const location = useLocation();
   const navigate = useNavigate();
-  const { id: currentUserId, name: currentUserName } =
-    useAppSelector(selectUser);
+  const { id: currentUserId } = useAppSelector(selectUser);
 
   const isRecipeOwner = currentUserId === user_id; //только если залогиненный пользователь и автор рецепта один и тот же человек вернет true
 
@@ -72,15 +71,17 @@ const SummarySection = ({
               className="actionsItem edit"
               to={`/my-recipes/${id}/edit`}
               state={location.state}
+              aria-label="Edit recipe"
             >
-              <FiEdit3 />
+              <FiEdit3 aria-hidden="true" />
             </Link>
             <button
               className="actionsItem delete"
               type="button"
               onClick={() => handleDeleteRecipe(id, currentUserId)}
+              aria-label="Delete recipe"
             >
-              <MdDeleteForever />
+              <MdDeleteForever aria-hidden="true" />
             </button>
           </Actions>
         )}
@@ -88,7 +89,7 @@ const SummarySection = ({
 
       <p className="description">{description}</p>
       <span className="cookingTimeMain">
-        <AiOutlineClockCircle className="accent" size={22} />
+        <AiOutlineClockCircle className="accent" size={22} aria-hidden="true" />
         <span> Prep time:</span>
         <span className="accent">{cooking_time}</span>
       </span>
@@ -101,9 +102,6 @@ const SummarySection = ({
           </li>
         ))}
       </ul>
-      <p className="authorName">
-        @<Link to={`/${currentUserName}`}>{currentUserName}</Link>
-      </p>
     </SummaryWrapper>
   );
 };

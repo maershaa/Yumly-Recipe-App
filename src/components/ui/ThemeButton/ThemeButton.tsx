@@ -10,7 +10,11 @@ const ThemeButton = () => {
 
   return (
     <ThemeBtn onClick={toggleTheme} aria-label="Toggle theme">
-      {theme === 'dark' ? <FaSun /> : <FaMoon />}
+      {theme === 'dark' ? (
+        <FaSun aria-hidden="true" />
+      ) : (
+        <FaMoon aria-hidden="true" />
+      )}
     </ThemeBtn>
   );
 };

@@ -19,16 +19,16 @@ interface mainTag {
 type mainTags = mainTag[];
 
 export const mainTags: mainTags = [
-  { value: 'italian', icon: <FaUtensils /> },
-  { value: 'breakfast', icon: <FaSun /> },
-  { value: 'lunch', icon: <FaConciergeBell /> },
-  { value: 'dinner', icon: <FaMoon /> },
+  { value: 'italian', icon: <FaUtensils aria-hidden="true" /> },
+  { value: 'breakfast', icon: <FaSun aria-hidden="true" /> },
+  { value: 'lunch', icon: <FaConciergeBell aria-hidden="true" /> },
+  { value: 'dinner', icon: <FaMoon aria-hidden="true" /> },
 
-  { value: 'easy', icon: <PiLightning /> },
-  { value: 'medium', icon: <PiGauge /> },
-  { value: 'hard', icon: <PiFireSimple /> },
+  { value: 'easy', icon: <PiLightning aria-hidden="true" /> },
+  { value: 'medium', icon: <PiGauge aria-hidden="true" /> },
+  { value: 'hard', icon: <PiFireSimple aria-hidden="true" /> },
 
-  { value: 'healthy', icon: <FaLeaf /> },
-  { value: 'vegetarian', icon: <FaSeedling /> },
-  { value: 'dessert', icon: <FaBirthdayCake /> },
+  { value: 'healthy', icon: <FaLeaf aria-hidden="true" /> },
+  { value: 'vegetarian', icon: <FaSeedling aria-hidden="true" /> },
+  { value: 'dessert', icon: <FaBirthdayCake aria-hidden="true" /> },
 ];

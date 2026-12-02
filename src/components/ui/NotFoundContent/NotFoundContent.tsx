@@ -8,7 +8,7 @@ const NotFoundContent = () => {
   return (
     <NotFoundContainer>
       <IconWrapper>
-        <HiOutlineExclamationCircle />
+        <HiOutlineExclamationCircle aria-hidden="true" />
       </IconWrapper>
 
       <PageTitle title={'404'} />

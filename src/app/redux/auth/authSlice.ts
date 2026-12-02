@@ -65,7 +65,6 @@ const authSlice = createSlice({
 
         state.loading = false;
 
-        console.log('🚀 ~ action.payload:', action.payload);
         state.user = {
           id: action.payload.user.id,
           name: typeof userName === 'string' ? userName : '',

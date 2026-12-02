@@ -29,31 +29,31 @@ export const recipeCategories: recipeCategories = [
   {
     value: 'breakfast',
     label: 'Breakfast',
-    icon: <FaSun />,
+    icon: <FaSun aria-hidden="true" />,
   },
   {
     value: 'lunch',
     label: 'Lunch',
-    icon: <FaConciergeBell />,
+    icon: <FaConciergeBell aria-hidden="true" />,
   },
   {
     value: 'dinner',
     label: 'Dinner',
-    icon: <FaMoon />,
+    icon: <FaMoon aria-hidden="true" />,
   },
   {
     value: 'healthy',
     label: 'Healthy',
-    icon: <FaLeaf />,
+    icon: <FaLeaf aria-hidden="true" />,
   },
   {
     value: 'vegan',
     label: 'Vegan',
-    icon: <FaSeedling />,
+    icon: <FaSeedling aria-hidden="true" />,
   },
   {
     value: 'dessert',
     label: 'Dessert',
-    icon: <FaBirthdayCake />,
+    icon: <FaBirthdayCake aria-hidden="true" />,
   },
 ];

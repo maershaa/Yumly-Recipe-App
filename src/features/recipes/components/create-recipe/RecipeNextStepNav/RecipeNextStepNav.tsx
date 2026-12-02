@@ -21,7 +21,7 @@ const RecipeNextStepNav = ({
       onClick={() => onTabChange(nextStep)}
     >
       <span> {nextStepName}</span>
-      <FaArrowRight />
+      <FaArrowRight aria-hidden="true" />
     </NextButton>
   );
 };

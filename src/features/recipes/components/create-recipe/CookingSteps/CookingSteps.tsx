@@ -37,14 +37,15 @@ const CookingSteps = ({
             $variant="delete"
             onClick={() => removeStep(id)}
             disabled={instructions.length <= 3}
+            aria-label={`Remove cooking step ${index + 1}`}
           >
-            <FaTrash />
+            <FaTrash aria-hidden="true" />
           </GeneralBtn>
         </StepRow>
       ))}
       {isStepsError && <FieldErrorMessage errorMessage={isStepsError} />}
       <GeneralBtn type="button" $variant="add" onClick={addStep}>
-        <FaPlus />
+        <FaPlus aria-hidden="true" />
         Add Step
       </GeneralBtn>
     </>

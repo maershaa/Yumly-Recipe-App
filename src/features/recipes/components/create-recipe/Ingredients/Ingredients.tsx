@@ -22,7 +22,7 @@ const Ingredients = ({
   return (
     <>
       <h2>Ingredients</h2>
-      {ingredients.map(({ id, name, amount, unit }) => (
+      {ingredients.map(({ id, name, amount, unit }, index) => (
         <IngredientRow key={id}>
           <input
             type="text"
@@ -52,8 +52,9 @@ const Ingredients = ({
             $variant="delete"
             onClick={() => removeIngredient(id)}
             disabled={ingredients.length <= 3}
+            aria-label={`Remove ingredient ${index + 1}`}
           >
-            <FaTrash />
+            <FaTrash aria-hidden="true" />
           </GeneralBtn>
         </IngredientRow>
       ))}
@@ -61,7 +62,7 @@ const Ingredients = ({
         <FieldErrorMessage errorMessage={isIngredientsError} />
       )}
       <GeneralBtn type="button" $variant="add" onClick={addIngredient}>
-        <FaPlus />
+        <FaPlus aria-hidden="true" />
         Add Ingredient
       </GeneralBtn>
     </>
