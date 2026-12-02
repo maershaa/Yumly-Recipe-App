@@ -18,7 +18,11 @@ export const AccountSettings = () => {
   const context = useContext(ThemeContext);
   if (!context)
     throw new Error('HeaderComponent must be used within ThemeProvider');
-  const { theme, toggleTheme } = context;
+
+  const {
+    theme,
+    // toggleTheme
+  } = context;
 
   return (
     <AccountSettingsSection>

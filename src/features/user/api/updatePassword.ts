@@ -6,7 +6,7 @@ import { getErrorMessage } from '@/utils';
  */
 
 const updatePassword = async (newPassword: string): Promise<void> => {
-  const { data, error } = await supabase.auth.updateUser({
+  const { error } = await supabase.auth.updateUser({
     password: newPassword,
   });
 

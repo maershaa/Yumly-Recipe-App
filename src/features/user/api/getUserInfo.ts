@@ -1,4 +1,5 @@
 import { supabase } from '@/supabase/supabaseClient';
+import { getErrorMessage } from '@/utils';
 
 const getUserInfo = async (id: string) => {
   const {
@@ -10,6 +11,8 @@ const getUserInfo = async (id: string) => {
     .select(`likes`, { count: 'exact' })
     .eq('user_id', id);
 
+  if (error) throw new Error(getErrorMessage(error));
+
   // const { count, error } = await supabase
   //   .from('characters')
   //   .select('*', { count: 'exact', head: true });
@@ -17,8 +20,11 @@ const getUserInfo = async (id: string) => {
   const { count: favoriteRecipesQty, error: favoriteRecipesError } =
     await supabase
       .from('favorites')
-      .select(`*`, { count: 'exact' })
+      .select(`*`, { count: 'exact' }) //!возможно стоит добавить head: true
       .eq('user_id', id);
+
+  if (favoriteRecipesError)
+    throw new Error(getErrorMessage(favoriteRecipesError));
 
   return { likes, totalUserRecipes, favoriteRecipesQty };
 };

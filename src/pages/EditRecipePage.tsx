@@ -90,7 +90,7 @@ const EditRecipePage = () => {
           ),
 
           instructions: (data.instructions ?? []).map(
-            (el: Instruction, index: number): FormInstruction => {
+            (el: Instruction): FormInstruction => {
               return {
                 id: crypto.randomUUID(), // Временный ID нужен для React key и для поиска шага при редактировании или удалении. В базу данных он не отправляется.
                 text: el.text.trim(),

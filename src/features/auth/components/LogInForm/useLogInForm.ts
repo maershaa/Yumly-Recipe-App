@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 
 import { loginUser } from '@/app/redux/auth/operations';
-import { refreshUser } from '@/app/redux/auth/operations';
 import { useAppDispatch } from '@/app/redux/hooks';
 
 import { validateLoginForm } from '@/features/auth/helpers';

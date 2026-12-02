@@ -6,7 +6,7 @@ export const removeRecipeFromFavorites = async (
   currentUserId: string,
 ): Promise<void> => {
   // 1. Удаляем запись их таблици favorites
-  const { data, error } = await supabase
+  const { error } = await supabase
     .from('favorites')
     .delete()
     .eq('user_id', currentUserId)

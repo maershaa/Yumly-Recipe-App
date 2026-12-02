@@ -1,6 +1,5 @@
 import { Form, RedirectComponent, FieldErrorMessage } from '@/components';
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 
 import { sendPasswordResetEmail } from '@/features/user/api';
 import { getErrorMessage } from '@/utils';
@@ -12,7 +11,6 @@ import { toast } from 'sonner';
 const ResetPasswordPage = () => {
   const [userEmail, setUserEmail] = useState<string>('');
   const [isEmailTouched, setIsEmailTouched] = useState<boolean>(false);
-  const navigate = useNavigate();
 
   const validateUserEmail = (email: string) =>
     /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);

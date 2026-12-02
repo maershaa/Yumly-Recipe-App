@@ -7,7 +7,7 @@ import { getErrorMessage } from '@/utils';
  */
 
 const sendPasswordResetEmail = async (email: string): Promise<void> => {
-  const { data, error } = await supabase.auth.resetPasswordForEmail(email, {
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
     redirectTo: 'https://maershaa.github.io/Yumly-Recipe-App/update-password',
   });
 
