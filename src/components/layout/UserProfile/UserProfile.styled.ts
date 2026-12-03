@@ -86,6 +86,24 @@ export const UserMenu = styled.div`
       }
     }
   }
+
+  .logoutBtn {
+    border: 1px solid ${({ theme }) => theme.colors.border};
+    border-radius: ${({ theme }) => theme.radii.md};
+    background-color: transparent;
+    color: ${({ theme }) => theme.colors.textSecondary};
+
+    &:hover {
+      color: ${({ theme }) => theme.colors.danger};
+      border-color: ${({ theme }) => theme.colors.dangerHover};
+      background-color: ${({ theme }) => theme.colors.surface};
+    }
+
+    &:focus-visible {
+      outline: 2px solid ${({ theme }) => theme.colors.danger};
+      outline-offset: 3px;
+    }
+  }
 `;
 
 export const UserAvatarWrapper = styled.div`
