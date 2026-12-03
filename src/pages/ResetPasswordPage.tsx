@@ -40,7 +40,7 @@ const ResetPasswordPage = () => {
     if (!emailValid) return;
 
     try {
-      // await sendPasswordResetEmail(userEmail.trim());
+      await sendPasswordResetEmail(userEmail.trim());
       setUserEmail('');
       navigate('/reset-password-sent');
     } catch (error) {
