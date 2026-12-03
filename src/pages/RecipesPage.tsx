@@ -118,7 +118,6 @@ const RecipesPage = () => {
   }
 
   if (hasNoRecipes)
-    //!доработать
     return (
       <div>
         <PageTitle title="What to cook today?" />

@@ -7,6 +7,7 @@ import { getErrorMessage } from '@/utils';
 import type { ChangeEvent, SubmitEvent } from 'react';
 
 import { toast } from 'sonner';
+import { useNavigate } from 'react-router-dom';
 
 const ResetPasswordPage = () => {
   const [userEmail, setUserEmail] = useState<string>('');
@@ -23,6 +24,8 @@ const ResetPasswordPage = () => {
 
   const showEmailError = emailError && isEmailTouched;
 
+  const navigate = useNavigate();
+
   const handleFormChange = (evt: ChangeEvent<HTMLInputElement>) => {
     setUserEmail(evt.target.value);
   };
@@ -37,13 +40,9 @@ const ResetPasswordPage = () => {
     if (!emailValid) return;
 
     try {
-      await sendPasswordResetEmail(userEmail.trim());
-      toast.success(
-        'If an account exists for this email, we have already sent a password reset email.',
-      );
-
+      // await sendPasswordResetEmail(userEmail.trim());
       setUserEmail('');
-      // navigate('/'); //! перенаправить а для этого сделать еще одну страницу с текстом что типа письмо на почте вместо toast. у нас есть похожая страничка уже VerifyEmail но там же другой маршрут. может сделать страницу переиспользуемой но тогда какой маршрут чтобы подходило под все.
+      navigate('/reset-password-sent');
     } catch (error) {
       const message = getErrorMessage(error);
       console.error('Something went wrong:', message);
