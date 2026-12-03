@@ -1,0 +1,1 @@
+import{Y as e,m as t}from"./index-Ya3e20UM.js";var n=e(),r=()=>(0,n.jsx)(t,{});export{r as default};

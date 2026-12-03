@@ -1,0 +1,1 @@
+import{Y as e}from"./index-Ya3e20UM.js";import{n as t}from"./components-PiTQ_o17.js";var n=e(),r=()=>(0,n.jsx)(t,{});export{r as default};
