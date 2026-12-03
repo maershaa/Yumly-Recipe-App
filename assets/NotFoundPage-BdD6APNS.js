@@ -1,0 +1,1 @@
+import{Y as e,m as t}from"./index-DID0Q_5T.js";var n=e(),r=()=>(0,n.jsx)(t,{});export{r as default};

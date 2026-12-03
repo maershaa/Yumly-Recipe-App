@@ -1,13 +1,13 @@
-import{A as e,B as t,C as n,E as r,H as i,I as a,K as o,L as s,M as c,N as l,P as u,Q as d,R as f,S as p,T as m,U as h,V as g,W as _,Y as v,Z as y,b,c as x,i as S,j as C,m as w,nt as T,o as E,q as D,tt as O}from"./index-Bd0uNW9I.js";import{n as k,r as A,t as j}from"./md-4NGysEhJ.js";var ee=`/Yumly-Recipe-App/assets/AddImgPlaceholder-jS0ruRj8.webp`,M=`/Yumly-Recipe-App/assets/noImgPlaceholder-CuYlqQ_t.webp`,N=async(e,t)=>{let{data:n,error:r}=await _.from(`recipes`).insert({...e,user_id:t}).select().single();if(r)throw Error(h(r));return i(n)},P=async(e,t)=>{let{error:n}=await _.storage.from(`recipeImage`).upload(e,t,{cacheControl:`3600`,upsert:!0});if(n)throw Error(h(n));let{data:r}=_.storage.from(`recipeImage`).getPublicUrl(e);return r.publicUrl},F=async(e,t,n)=>{let{data:r,error:a}=await _.from(`recipes`).update(e).eq(`id`,n).eq(`user_id`,t).select().single();if(a)throw Error(h(a));return i(r)},te=async e=>{let{data:t,error:n}=await _.from(`recipes`).select(`*, 
+import{$ as e,B as t,C as n,D as r,E as i,F as a,G as o,H as s,I as c,J as l,K as u,M as d,N as f,P as p,R as m,U as h,W as g,Y as _,Z as v,c as y,et as b,h as x,i as S,it as C,o as w,rt as T,w as E,x as D,z as O}from"./index-DID0Q_5T.js";import{n as k,r as A,t as j}from"./md-DdQNjUfE.js";var ee=`/Yumly-Recipe-App/assets/AddImgPlaceholder-jS0ruRj8.webp`,M=`/Yumly-Recipe-App/assets/noImgPlaceholder-CuYlqQ_t.webp`,N=async(e,t)=>{let{data:n,error:r}=await u.from(`recipes`).insert({...e,user_id:t}).select().single();if(r)throw Error(o(r));return g(n)},P=async(e,t)=>{let{error:n}=await u.storage.from(`recipeImage`).upload(e,t,{cacheControl:`3600`,upsert:!0});if(n)throw Error(o(n));let{data:r}=u.storage.from(`recipeImage`).getPublicUrl(e);return r.publicUrl},F=async(e,t,n)=>{let{data:r,error:i}=await u.from(`recipes`).update(e).eq(`id`,n).eq(`user_id`,t).select().single();if(i)throw Error(o(i));return g(r)},te=async e=>{let{data:t,error:n}=await u.from(`recipes`).select(`*, 
    favorites (
    user_id    )
-  `).eq(`id`,e).single();if(n)throw Error(h(n));return i(t)},ne=async({currentUserId:e,searchQuery:t,tag:n,currentPage:r})=>{let a=(r-1)*12,o=a+11,s=_.from(`recipes`).select(`*`,{count:`exact`});n&&n!==`all`&&(s=s.contains(`tags`,[n])),t?.trim()&&(s=s.ilike(`recipe_name`,`%${t}%`)),s=s.eq(`user_id`,e).order(`created_at`,{ascending:!1}).range(a,o);let{data:c,count:l,error:u}=await s;if(u)throw Error(h(u));return{recipes:c.map(e=>i(e)),totalRecipesQty:l??0}},re=async(e,t)=>{let{data:n,error:r}=await _.from(`recipes`).delete().eq(`user_id`,t).eq(`id`,e).select();if(r)throw Error(h(r));if(!n||n.length===0)throw Error(`Recipe not found or you do not have permission to delete it.`)},ie=o.ul`
+  `).eq(`id`,e).single();if(n)throw Error(o(n));return g(t)},ne=async({currentUserId:e,searchQuery:t,tag:n,currentPage:r})=>{let i=(r-1)*12,a=i+11,s=u.from(`recipes`).select(`*`,{count:`exact`});n&&n!==`all`&&(s=s.contains(`tags`,[n])),t?.trim()&&(s=s.ilike(`recipe_name`,`%${t}%`)),s=s.eq(`user_id`,e).order(`created_at`,{ascending:!1}).range(i,a);let{data:c,count:l,error:d}=await s;if(d)throw Error(o(d));return{recipes:c.map(e=>g(e)),totalRecipesQty:l??0}},re=async(e,t)=>{let{data:n,error:r}=await u.from(`recipes`).delete().eq(`user_id`,t).eq(`id`,e).select();if(r)throw Error(o(r));if(!n||n.length===0)throw Error(`Recipe not found or you do not have permission to delete it.`)},ie=l.ul`
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 380px));
   gap: 24px;
   width: 100%;
   justify-content: space-evenly;
-`,I=D(),ae=({recipes:e})=>(0,I.jsx)(ie,{children:e.map(e=>(0,I.jsx)(K,{recipe:e},e.id))}),oe=o.li`
+`,I=_(),ae=({recipes:e})=>(0,I.jsx)(ie,{children:e.map(e=>(0,I.jsx)(K,{recipe:e},e.id))}),oe=l.li`
   cursor: pointer;
 
   display: flex;
@@ -36,7 +36,7 @@ import{A as e,B as t,C as n,E as r,H as i,I as a,K as o,L as s,M as c,N as l,P a
     border-radius: ${({theme:e})=>e.radii.lg};
     margin-bottom: 16px;
   }
-`,L=o.h2`
+`,L=l.h2`
   margin-bottom: 14px;
   font-size: clamp(18px, 2vw, 22px); //clamp(min, preferred, max)
   font-weight: 700;
@@ -46,7 +46,7 @@ import{A as e,B as t,C as n,E as r,H as i,I as a,K as o,L as s,M as c,N as l,P a
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-`,R=o.div`
+`,R=l.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -54,7 +54,7 @@ import{A as e,B as t,C as n,E as r,H as i,I as a,K as o,L as s,M as c,N as l,P a
   margin-top: auto;
   color: ${({theme:e})=>e.colors.textSecondary};
   font-size: 16px;
-`,z=o.ul`
+`,z=l.ul`
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -70,7 +70,7 @@ import{A as e,B as t,C as n,E as r,H as i,I as a,K as o,L as s,M as c,N as l,P a
     border-radius: ${({theme:e})=>e.radii.lg};
     color: ${({theme:e})=>e.colors.accentSecondary};
   }
-`,B=()=>({id:crypto.randomUUID(),name:``,amount:``,unit:`g`}),V=()=>({id:crypto.randomUUID(),text:``}),H=e=>{if(e<60)return e+`min`;{let t=Math.floor(e/60),n=e-60*t;return n?`${t}h ${n}m`:`${t}h`}},U=5,W=e=>{let t=U*1024*1024;return e.size>t?`Слишком большой файл. Выберите файл до ${U} мб`:null},G=(e,t)=>{let n=t.name.split(`.`).pop();return`${e}/${`${crypto.randomUUID()}.${n}`}`},K=({recipe:e})=>{let t=d();if(!e)return;let{id:n,recipe_name:r,image_url:i,tags:a,cooking_time:o}=e,s=e=>{t(`/recipes/${e}`)},c=i||M,l=o===null?`-`:H(o);return(0,I.jsxs)(oe,{onClick:()=>s(n),children:[(0,I.jsx)(`img`,{src:c,alt:r??``,loading:`lazy`}),(0,I.jsx)(L,{children:r}),(0,I.jsxs)(R,{children:[(0,I.jsxs)(`span`,{children:[`Prep time: `,l,` `]}),(0,I.jsx)(z,{children:a?.slice(0,4).map(e=>(0,I.jsx)(`li`,{children:(0,I.jsx)(`span`,{children:e.toUpperCase()})},e))})]})]})},q=o.ul`
+`,B=()=>({id:crypto.randomUUID(),name:``,amount:``,unit:`g`}),V=()=>({id:crypto.randomUUID(),text:``}),H=e=>{if(e<60)return e+`min`;{let t=Math.floor(e/60),n=e-60*t;return n?`${t}h ${n}m`:`${t}h`}},U=5,W=e=>{let t=U*1024*1024;return e.size>t?`Слишком большой файл. Выберите файл до ${U} мб`:null},G=(e,t)=>{let n=t.name.split(`.`).pop();return`${e}/${`${crypto.randomUUID()}.${n}`}`},K=({recipe:e})=>{let t=b();if(!e)return;let{id:n,recipe_name:r,image_url:i,tags:a,cooking_time:o}=e,s=e=>{t(`/recipes/${e}`)},c=i||M,l=o===null?`-`:H(o);return(0,I.jsxs)(oe,{onClick:()=>s(n),children:[(0,I.jsx)(`img`,{src:c,alt:r??``,loading:`lazy`}),(0,I.jsx)(L,{children:r}),(0,I.jsxs)(R,{children:[(0,I.jsxs)(`span`,{children:[`Prep time: `,l,` `]}),(0,I.jsx)(z,{children:a?.slice(0,4).map(e=>(0,I.jsx)(`li`,{children:(0,I.jsx)(`span`,{children:e.toUpperCase()})},e))})]})]})},q=l.ul`
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
@@ -144,13 +144,13 @@ import{A as e,B as t,C as n,E as r,H as i,I as a,K as o,L as s,M as c,N as l,P a
       }
     }
   }
-`,se=({selectedTag:e,onClick:t})=>(0,I.jsxs)(q,{children:[(0,I.jsx)(`li`,{className:e===`all`?`active`:``,children:(0,I.jsx)(`button`,{type:`button`,onClick:()=>t(`all`),children:`ALL`})}),C.map(({value:n})=>(0,I.jsx)(`li`,{className:n===e?`active`:``,children:(0,I.jsx)(`button`,{type:`button`,onClick:()=>t(n),children:n.toUpperCase()})},n))]}),ce=o.div`
+`,se=({selectedTag:e,onClick:t})=>(0,I.jsxs)(q,{children:[(0,I.jsx)(`li`,{className:e===`all`?`active`:``,children:(0,I.jsx)(`button`,{type:`button`,onClick:()=>t(`all`),children:`ALL`})}),f.map(({value:n})=>(0,I.jsx)(`li`,{className:n===e?`active`:``,children:(0,I.jsx)(`button`,{type:`button`,onClick:()=>t(n),children:n.toUpperCase()})},n))]}),ce=l.div`
   position: relative;
   display: flex;
   margin: 50px auto;
   width: 100%;
   max-width: 500px;
-`,le=o.div`
+`,le=l.div`
   position: absolute;
 
   left: 16px;
@@ -165,7 +165,7 @@ import{A as e,B as t,C as n,E as r,H as i,I as a,K as o,L as s,M as c,N as l,P a
   color: ${({theme:e})=>e.colors.textSecondary};
 
   pointer-events: none;
-`,ue=o.input`
+`,ue=l.input`
   width: 100%;
 
   padding: 14px 16px 14px 48px;
@@ -189,11 +189,11 @@ import{A as e,B as t,C as n,E as r,H as i,I as a,K as o,L as s,M as c,N as l,P a
   &::placeholder {
     color: ${({theme:e})=>e.colors.textSecondary};
   }
-`,de=({type:e,name:t,placeholder:n,value:r,onChange:i})=>(0,I.jsxs)(ce,{children:[(0,I.jsx)(le,{children:(0,I.jsx)(p,{size:18,"aria-hidden":`true`})}),(0,I.jsx)(ue,{type:e,name:t,placeholder:n,value:r,onChange:i})]}),fe=o.header`
+`,de=({type:e,name:t,placeholder:r,value:i,onChange:a})=>(0,I.jsxs)(ce,{children:[(0,I.jsx)(le,{children:(0,I.jsx)(n,{size:18,"aria-hidden":`true`})}),(0,I.jsx)(ue,{type:e,name:t,placeholder:r,value:i,onChange:a})]}),fe=l.header`
   display: flex;
   align-items: center;
   justify-content: center;
-`,pe=({children:e,title:t})=>(0,I.jsxs)(fe,{children:[(0,I.jsx)(m,{title:t}),e]}),me=o.form`
+`,pe=({children:e,title:t})=>(0,I.jsxs)(fe,{children:[(0,I.jsx)(i,{title:t}),e]}),me=l.form`
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -220,7 +220,7 @@ import{A as e,B as t,C as n,E as r,H as i,I as a,K as o,L as s,M as c,N as l,P a
       box-shadow: ${({theme:e})=>e.colors.hoverShadowDanger};
     }
   }
-`,J=o.div`
+`,J=l.div`
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -291,7 +291,7 @@ import{A as e,B as t,C as n,E as r,H as i,I as a,K as o,L as s,M as c,N as l,P a
     resize: vertical;
     min-height: 120px;
   }
-`;o.div`
+`;l.div`
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -304,7 +304,7 @@ import{A as e,B as t,C as n,E as r,H as i,I as a,K as o,L as s,M as c,N as l,P a
   @media (min-width: ${({theme:e})=>e.breakpoints.desktop}) {
     max-width: 680px;
   }
-`,o.button`
+`,l.button`
   width: 100%;
   height: 56px;
   font-size: 16px;
@@ -332,11 +332,11 @@ import{A as e,B as t,C as n,E as r,H as i,I as a,K as o,L as s,M as c,N as l,P a
     opacity: 0.5;
     cursor: not-allowed;
   }
-`;var he={recipe_name:!1,description:!1,cuisine:!1,cooking_time:!1,servings:!1,image_url:!1,tips:!1},Y=T(O(),1),ge=(e,t,n,i)=>{let[a,o]=(0,Y.useState)(he),[s,c]=(0,Y.useState)(`generalInfo`);return(0,Y.useEffect)(()=>()=>{i.startsWith(`blob:`)&&URL.revokeObjectURL(i)},[i]),{isTouched:a,activeTab:s,setActiveTab:c,handleInfoChange:t=>{let{name:n,value:r}=t.target;e(e=>({...e,[n]:r}))},handleImageSelect:e=>{let i=e.target.files?.[0];if(!i)return;let a=W(i);if(a){r.info(a),e.target.value=``;return}t(i),n(URL.createObjectURL(i))},handleIngredientChange:(t,n)=>{let{name:r,value:i}=n.target;e(e=>({...e,ingredients:e.ingredients.map(e=>e.id===t?{...e,[r]:i}:e)}))},handleStepChange:(t,n)=>{let{value:r}=n.target;e(e=>({...e,instructions:e.instructions.map(e=>e.id===t?{...e,text:r}:e)}))},addIngredient:()=>{e(e=>({...e,ingredients:[...e.ingredients,B()]}))},addStep:()=>{e(e=>({...e,instructions:[...e.instructions,V()]}))},removeIngredient:t=>{e(e=>({...e,ingredients:e.ingredients.filter(e=>e.id!==t)}))},removeStep:t=>{e(e=>({...e,instructions:e.instructions.filter(e=>e.id!==t)}))},removeImage:()=>{t(null),n(``),e(e=>({...e,image_url:``}))},handleInputBlur:e=>{let t=e.currentTarget.name;o(e=>({...e,[t]:!0}))},handleToggleTags:({target:{value:t}})=>{let n=t;e(e=>({...e,tags:e.tags.includes(n)?e.tags.filter(e=>e!==n):[...e.tags,n]}))}}},_e=({recipeForm:e,setRecipeForm:t,handleSubmit:r,setSelectedImageFile:i,imagePreviewUrl:a,setImagePreviewUrl:o,isSubmitting:c,isFormValid:l,submitButtonText:u,validationErrors:d})=>{let{isTouched:f,activeTab:p,setActiveTab:m,handleInfoChange:h,handleImageSelect:g,handleIngredientChange:_,handleStepChange:v,addIngredient:y,addStep:b,removeIngredient:x,removeStep:S,removeImage:C,handleInputBlur:w,handleToggleTags:T}=ge(t,i,o,a);return(0,I.jsxs)(me,{onSubmit:r,children:[(0,I.jsx)(je,{activeTab:p,onTabChange:m}),p===`generalInfo`&&(0,I.jsxs)(I.Fragment,{children:[(0,I.jsx)(J,{children:(0,I.jsx)(ye,{values:e,onChange:h,validationErrors:d,handleInputBlur:w,isTouched:f})}),(0,I.jsx)(J,{children:(0,I.jsx)(xe,{tags:e.tags,onChange:T})}),(0,I.jsx)(J,{children:(0,I.jsx)(Oe,{recipe_name:e.recipe_name,imagePreviewUrl:a,handleImageSelect:g,removeImage:C,isImgError:d.image_url,handleInputBlur:w,isTouched:f.image_url})}),(0,I.jsx)(X,{nextStep:`ingredients`,nextStepName:`Ingredients`,onTabChange:m})]}),p===`ingredients`&&(0,I.jsxs)(I.Fragment,{children:[(0,I.jsx)(J,{children:(0,I.jsx)(Ce,{ingredients:e.ingredients,onChange:_,addIngredient:y,removeIngredient:x,isIngredientsError:d.ingredients})}),(0,I.jsx)(X,{nextStep:`cooking`,nextStepName:`Cooking Steps`,onTabChange:m})]}),p===`cooking`&&(0,I.jsx)(J,{children:(0,I.jsx)(Te,{instructions:e.instructions,onChange:v,addStep:b,removeStep:S,isStepsError:d.instructions})}),(0,I.jsxs)(n,{type:`submit`,$variant:`submit`,disabled:!l||c,children:[(0,I.jsx)(s,{"aria-hidden":`true`}),u]})]})},ve=o.div`
+`;var he={recipe_name:!1,description:!1,cuisine:!1,cooking_time:!1,servings:!1,image_url:!1,tips:!1},Y=C(T(),1),ge=(e,t,n,i)=>{let[a,o]=(0,Y.useState)(he),[s,c]=(0,Y.useState)(`generalInfo`);return(0,Y.useEffect)(()=>()=>{i.startsWith(`blob:`)&&URL.revokeObjectURL(i)},[i]),{isTouched:a,activeTab:s,setActiveTab:c,handleInfoChange:t=>{let{name:n,value:r}=t.target;e(e=>({...e,[n]:r}))},handleImageSelect:e=>{let i=e.target.files?.[0];if(!i)return;let a=W(i);if(a){r.info(a),e.target.value=``;return}t(i),n(URL.createObjectURL(i))},handleIngredientChange:(t,n)=>{let{name:r,value:i}=n.target;e(e=>({...e,ingredients:e.ingredients.map(e=>e.id===t?{...e,[r]:i}:e)}))},handleStepChange:(t,n)=>{let{value:r}=n.target;e(e=>({...e,instructions:e.instructions.map(e=>e.id===t?{...e,text:r}:e)}))},addIngredient:()=>{e(e=>({...e,ingredients:[...e.ingredients,B()]}))},addStep:()=>{e(e=>({...e,instructions:[...e.instructions,V()]}))},removeIngredient:t=>{e(e=>({...e,ingredients:e.ingredients.filter(e=>e.id!==t)}))},removeStep:t=>{e(e=>({...e,instructions:e.instructions.filter(e=>e.id!==t)}))},removeImage:()=>{t(null),n(``),e(e=>({...e,image_url:``}))},handleInputBlur:e=>{let t=e.currentTarget.name;o(e=>({...e,[t]:!0}))},handleToggleTags:({target:{value:t}})=>{let n=t;e(e=>({...e,tags:e.tags.includes(n)?e.tags.filter(e=>e!==n):[...e.tags,n]}))}}},_e=({recipeForm:e,setRecipeForm:t,handleSubmit:n,setSelectedImageFile:r,imagePreviewUrl:i,setImagePreviewUrl:a,isSubmitting:o,isFormValid:s,submitButtonText:c,validationErrors:l})=>{let{isTouched:u,activeTab:d,setActiveTab:f,handleInfoChange:p,handleImageSelect:m,handleIngredientChange:h,handleStepChange:g,addIngredient:_,addStep:v,removeIngredient:y,removeStep:b,removeImage:x,handleInputBlur:S,handleToggleTags:C}=ge(t,r,a,i);return(0,I.jsxs)(me,{onSubmit:n,children:[(0,I.jsx)(je,{activeTab:d,onTabChange:f}),d===`generalInfo`&&(0,I.jsxs)(I.Fragment,{children:[(0,I.jsx)(J,{children:(0,I.jsx)(ye,{values:e,onChange:p,validationErrors:l,handleInputBlur:S,isTouched:u})}),(0,I.jsx)(J,{children:(0,I.jsx)(xe,{tags:e.tags,onChange:C})}),(0,I.jsx)(J,{children:(0,I.jsx)(Oe,{recipe_name:e.recipe_name,imagePreviewUrl:i,handleImageSelect:m,removeImage:x,isImgError:l.image_url,handleInputBlur:S,isTouched:u.image_url})}),(0,I.jsx)(X,{nextStep:`ingredients`,nextStepName:`Ingredients`,onTabChange:f})]}),d===`ingredients`&&(0,I.jsxs)(I.Fragment,{children:[(0,I.jsx)(J,{children:(0,I.jsx)(Ce,{ingredients:e.ingredients,onChange:h,addIngredient:_,removeIngredient:y,isIngredientsError:l.ingredients})}),(0,I.jsx)(X,{nextStep:`cooking`,nextStepName:`Cooking Steps`,onTabChange:f})]}),d===`cooking`&&(0,I.jsx)(J,{children:(0,I.jsx)(Te,{instructions:e.instructions,onChange:g,addStep:v,removeStep:b,isStepsError:l.instructions})}),(0,I.jsxs)(E,{type:`submit`,$variant:`submit`,disabled:!s||o,children:[(0,I.jsx)(O,{"aria-hidden":`true`}),c]})]})},ve=l.div`
   display: flex;
   flex-direction: row;
   gap: 30px;
-`,ye=({values:e,onChange:t,validationErrors:n,handleInputBlur:r,isTouched:i})=>{let{recipe_name:a,description:o,servings:s,cuisine:c,cooking_time:l,tips:u}=e,{recipe_name:d,description:f,servings:p,cuisine:m,cooking_time:h,tips:_}=n,{recipe_name:v,description:y,servings:b,cuisine:S,cooking_time:C,tips:w}=i,T=d&&v,E=f&&y,D=m&&S,O=h&&C,k=p&&b,A=_&&w;return(0,I.jsxs)(I.Fragment,{children:[(0,I.jsx)(`h2`,{children:`Recipe Info`}),(0,I.jsxs)(`label`,{children:[`Title`,(0,I.jsx)(`input`,{type:`text`,name:`recipe_name`,onChange:t,onBlur:r,value:a,placeholder:`Recipe title`,className:T?`invalid`:``})]}),T&&(0,I.jsx)(x,{errorMessage:d}),(0,I.jsxs)(`label`,{children:[`Description`,(0,I.jsx)(`textarea`,{name:`description`,value:o,onChange:t,onBlur:r,placeholder:`Share the story behind this dish or what makes it special...`,className:E?`invalid`:``})]}),E&&(0,I.jsx)(x,{errorMessage:f}),(0,I.jsxs)(`label`,{children:[`Choose a Cuisine`,(0,I.jsxs)(`select`,{name:`cuisine`,value:c,onChange:t,onBlur:r,className:D?`invalid`:``,children:[(0,I.jsx)(`option`,{value:``,disabled:!0,children:`Cuisine...`}),g.map(e=>(0,I.jsx)(`option`,{value:e,children:e},e))]})]}),D&&(0,I.jsx)(x,{errorMessage:m}),(0,I.jsxs)(ve,{children:[(0,I.jsxs)(`label`,{children:[`Cooking Time`,(0,I.jsx)(`input`,{type:`number`,name:`cooking_time`,value:l,onChange:t,onBlur:r,placeholder:`Enter time in mins`,min:`1`,className:O?`invalid`:``})]}),(0,I.jsxs)(`label`,{children:[`Servings`,(0,I.jsx)(`input`,{type:`number`,name:`servings`,placeholder:`Number of servings`,value:s,onChange:t,onBlur:r,min:`1`,className:k?`invalid`:``})]})]}),O&&(0,I.jsx)(x,{errorMessage:h}),k&&(0,I.jsx)(x,{errorMessage:p}),(0,I.jsx)(`label`,{children:(0,I.jsx)(`textarea`,{name:`tips`,rows:3,onChange:t,onBlur:r,value:u,placeholder:`Share your kitchen secrets...`,className:A?`invalid`:``})}),A&&(0,I.jsx)(x,{errorMessage:_})]})},be=o.div`
+`,ye=({values:e,onChange:t,validationErrors:n,handleInputBlur:r,isTouched:i})=>{let{recipe_name:a,description:o,servings:s,cuisine:c,cooking_time:l,tips:u}=e,{recipe_name:d,description:f,servings:p,cuisine:m,cooking_time:g,tips:_}=n,{recipe_name:v,description:b,servings:x,cuisine:S,cooking_time:C,tips:w}=i,T=d&&v,E=f&&b,D=m&&S,O=g&&C,k=p&&x,A=_&&w;return(0,I.jsxs)(I.Fragment,{children:[(0,I.jsx)(`h2`,{children:`Recipe Info`}),(0,I.jsxs)(`label`,{children:[`Title`,(0,I.jsx)(`input`,{type:`text`,name:`recipe_name`,onChange:t,onBlur:r,value:a,placeholder:`Recipe title`,className:T?`invalid`:``})]}),T&&(0,I.jsx)(y,{errorMessage:d}),(0,I.jsxs)(`label`,{children:[`Description`,(0,I.jsx)(`textarea`,{name:`description`,value:o,onChange:t,onBlur:r,placeholder:`Share the story behind this dish or what makes it special...`,className:E?`invalid`:``})]}),E&&(0,I.jsx)(y,{errorMessage:f}),(0,I.jsxs)(`label`,{children:[`Choose a Cuisine`,(0,I.jsxs)(`select`,{name:`cuisine`,value:c,onChange:t,onBlur:r,className:D?`invalid`:``,children:[(0,I.jsx)(`option`,{value:``,disabled:!0,children:`Cuisine...`}),h.map(e=>(0,I.jsx)(`option`,{value:e,children:e},e))]})]}),D&&(0,I.jsx)(y,{errorMessage:m}),(0,I.jsxs)(ve,{children:[(0,I.jsxs)(`label`,{children:[`Cooking Time`,(0,I.jsx)(`input`,{type:`number`,name:`cooking_time`,value:l,onChange:t,onBlur:r,placeholder:`Enter time in mins`,min:`1`,className:O?`invalid`:``})]}),(0,I.jsxs)(`label`,{children:[`Servings`,(0,I.jsx)(`input`,{type:`number`,name:`servings`,placeholder:`Number of servings`,value:s,onChange:t,onBlur:r,min:`1`,className:k?`invalid`:``})]})]}),O&&(0,I.jsx)(y,{errorMessage:g}),k&&(0,I.jsx)(y,{errorMessage:p}),(0,I.jsx)(`label`,{children:(0,I.jsx)(`textarea`,{name:`tips`,rows:3,onChange:t,onBlur:r,value:u,placeholder:`Share your kitchen secrets...`,className:A?`invalid`:``})}),A&&(0,I.jsx)(y,{errorMessage:_})]})},be=l.div`
   width: 100%;
 
   display: grid;
@@ -446,7 +446,7 @@ import{A as e,B as t,C as n,E as r,H as i,I as a,K as o,L as s,M as c,N as l,P a
     outline: 2px solid ${({theme:e})=>e.colors.accent};
     outline-offset: 3px;
   }
-`,xe=({onChange:t,tags:n})=>(0,I.jsx)(be,{children:e.map(({value:e,icon:r,label:i})=>(0,I.jsxs)(`label`,{children:[(0,I.jsx)(`input`,{name:`tags`,type:`checkbox`,value:e,checked:n.includes(e),onChange:t}),(0,I.jsx)(`span`,{className:`customCheckbox`}),(0,I.jsxs)(`span`,{className:`tagContent`,children:[r,` `,i]})]},e))}),Se=o.div`
+`,xe=({onChange:e,tags:t})=>(0,I.jsx)(be,{children:d.map(({value:n,icon:r,label:i})=>(0,I.jsxs)(`label`,{children:[(0,I.jsx)(`input`,{name:`tags`,type:`checkbox`,value:n,checked:t.includes(n),onChange:e}),(0,I.jsx)(`span`,{className:`customCheckbox`}),(0,I.jsxs)(`span`,{className:`tagContent`,children:[r,` `,i]})]},n))}),Se=l.div`
   display: grid;
   /* 
     1fr — название (забирает всё свободное место).
@@ -476,7 +476,7 @@ import{A as e,B as t,C as n,E as r,H as i,I as a,K as o,L as s,M as c,N as l,P a
     -moz-appearance: none;
     appearance: none;
   }
-`,Ce=({ingredients:e,onChange:r,addIngredient:i,removeIngredient:o,isIngredientsError:s})=>(0,I.jsxs)(I.Fragment,{children:[(0,I.jsx)(`h2`,{children:`Ingredients`}),e.map(({id:i,name:s,amount:c,unit:l},u)=>(0,I.jsxs)(Se,{children:[(0,I.jsx)(`input`,{type:`text`,name:`name`,onChange:e=>r(i,e),value:s,placeholder:`Ingredient name`}),` `,(0,I.jsx)(`input`,{type:`number`,name:`amount`,min:`0`,step:`0.01`,onChange:e=>r(i,e),value:c,placeholder:`Amount`}),(0,I.jsx)(`select`,{name:`unit`,value:l,onChange:e=>r(i,e),children:t.map(e=>(0,I.jsx)(`option`,{value:e,children:e},e))}),(0,I.jsx)(n,{type:`button`,$variant:`delete`,onClick:()=>o(i),disabled:e.length<=3,"aria-label":`Remove ingredient ${u+1}`,children:(0,I.jsx)(a,{"aria-hidden":`true`})})]},i)),s&&(0,I.jsx)(x,{errorMessage:s}),(0,I.jsxs)(n,{type:`button`,$variant:`add`,onClick:i,children:[(0,I.jsx)(l,{"aria-hidden":`true`}),`Add Ingredient`]})]}),we=o.div`
+`,Ce=({ingredients:e,onChange:t,addIngredient:n,removeIngredient:r,isIngredientsError:i})=>(0,I.jsxs)(I.Fragment,{children:[(0,I.jsx)(`h2`,{children:`Ingredients`}),e.map(({id:n,name:i,amount:a,unit:o},c)=>(0,I.jsxs)(Se,{children:[(0,I.jsx)(`input`,{type:`text`,name:`name`,onChange:e=>t(n,e),value:i,placeholder:`Ingredient name`}),` `,(0,I.jsx)(`input`,{type:`number`,name:`amount`,min:`0`,step:`0.01`,onChange:e=>t(n,e),value:a,placeholder:`Amount`}),(0,I.jsx)(`select`,{name:`unit`,value:o,onChange:e=>t(n,e),children:s.map(e=>(0,I.jsx)(`option`,{value:e,children:e},e))}),(0,I.jsx)(E,{type:`button`,$variant:`delete`,onClick:()=>r(n),disabled:e.length<=3,"aria-label":`Remove ingredient ${c+1}`,children:(0,I.jsx)(m,{"aria-hidden":`true`})})]},n)),i&&(0,I.jsx)(y,{errorMessage:i}),(0,I.jsxs)(E,{type:`button`,$variant:`add`,onClick:n,children:[(0,I.jsx)(a,{"aria-hidden":`true`}),`Add Ingredient`]})]}),we=l.div`
   display: flex;
   flex-direction: row;
   align-items: flex-start;
@@ -505,7 +505,7 @@ import{A as e,B as t,C as n,E as r,H as i,I as a,K as o,L as s,M as c,N as l,P a
   button {
     margin-top: 4px;
   }
-`,Te=({instructions:e,onChange:t,addStep:r,removeStep:i,isStepsError:o})=>(0,I.jsxs)(I.Fragment,{children:[(0,I.jsx)(`h2`,{children:`Steps`}),e.map(({id:r,text:o},s)=>(0,I.jsxs)(we,{children:[(0,I.jsxs)(`span`,{className:`step-number`,children:[s+1,`.`]}),` `,(0,I.jsx)(`textarea`,{"aria-label":`Cooking step ${s+1}`,onChange:e=>t(r,e),value:o,placeholder:`Describe step ${s+1}`,rows:3}),(0,I.jsx)(n,{type:`button`,$variant:`delete`,onClick:()=>i(r),disabled:e.length<=3,"aria-label":`Remove cooking step ${s+1}`,children:(0,I.jsx)(a,{"aria-hidden":`true`})})]},r)),o&&(0,I.jsx)(x,{errorMessage:o}),(0,I.jsxs)(n,{type:`button`,$variant:`add`,onClick:r,children:[(0,I.jsx)(l,{"aria-hidden":`true`}),`Add Step`]})]}),Ee=o.div`
+`,Te=({instructions:e,onChange:t,addStep:n,removeStep:r,isStepsError:i})=>(0,I.jsxs)(I.Fragment,{children:[(0,I.jsx)(`h2`,{children:`Steps`}),e.map(({id:n,text:i},a)=>(0,I.jsxs)(we,{children:[(0,I.jsxs)(`span`,{className:`step-number`,children:[a+1,`.`]}),` `,(0,I.jsx)(`textarea`,{"aria-label":`Cooking step ${a+1}`,onChange:e=>t(n,e),value:i,placeholder:`Describe step ${a+1}`,rows:3}),(0,I.jsx)(E,{type:`button`,$variant:`delete`,onClick:()=>r(n),disabled:e.length<=3,"aria-label":`Remove cooking step ${a+1}`,children:(0,I.jsx)(m,{"aria-hidden":`true`})})]},n)),i&&(0,I.jsx)(y,{errorMessage:i}),(0,I.jsxs)(E,{type:`button`,$variant:`add`,onClick:n,children:[(0,I.jsx)(a,{"aria-hidden":`true`}),`Add Step`]})]}),Ee=l.div`
   position: relative;
 
   display: flex;
@@ -536,7 +536,7 @@ import{A as e,B as t,C as n,E as r,H as i,I as a,K as o,L as s,M as c,N as l,P a
 
     cursor: pointer;
   }
-`,De=o.div`
+`,De=l.div`
   display: flex;
   flex-direction: column;
 
@@ -561,14 +561,14 @@ import{A as e,B as t,C as n,E as r,H as i,I as a,K as o,L as s,M as c,N as l,P a
   button {
     width: 100%;
   }
-`,Oe=({recipe_name:e,imagePreviewUrl:t,handleImageSelect:r,removeImage:i,isImgError:a,handleInputBlur:o,isTouched:s})=>(0,I.jsxs)(I.Fragment,{children:[t?(0,I.jsxs)(De,{children:[(0,I.jsx)(`img`,{src:t,alt:e||`Recipe image`}),(0,I.jsx)(n,{type:`button`,$variant:`delete`,onClick:i,children:`Replace image`})]}):(0,I.jsx)(Ee,{children:(0,I.jsx)(`label`,{children:(0,I.jsx)(`input`,{type:`file`,accept:`.jpg, .png, .jpeg`,multiple:!1,onChange:r,onBlur:o,name:`imagePreviewUrl`})})}),a&&s&&(0,I.jsx)(x,{errorMessage:a})]}),ke=o.div`
+`,Oe=({recipe_name:e,imagePreviewUrl:t,handleImageSelect:n,removeImage:r,isImgError:i,handleInputBlur:a,isTouched:o})=>(0,I.jsxs)(I.Fragment,{children:[t?(0,I.jsxs)(De,{children:[(0,I.jsx)(`img`,{src:t,alt:e||`Recipe image`}),(0,I.jsx)(E,{type:`button`,$variant:`delete`,onClick:r,children:`Replace image`})]}):(0,I.jsx)(Ee,{children:(0,I.jsx)(`label`,{children:(0,I.jsx)(`input`,{type:`file`,accept:`.jpg, .png, .jpeg`,multiple:!1,onChange:n,onBlur:a,name:`imagePreviewUrl`})})}),i&&o&&(0,I.jsx)(y,{errorMessage:i})]}),ke=l.div`
   display: flex;
   gap: 12px;
   width: 100%;
   border-bottom: 1px solid ${({theme:e})=>e.colors.border};
   margin-bottom: 20px;
   overflow-x: auto;
-`,Ae=o.button`
+`,Ae=l.button`
   cursor: pointer;
 
   position: relative;
@@ -596,7 +596,7 @@ import{A as e,B as t,C as n,E as r,H as i,I as a,K as o,L as s,M as c,N as l,P a
       font-size: 1.2rem;
     }
   }
-`,je=({activeTab:e,onTabChange:t})=>(0,I.jsx)(ke,{role:`tablist`,children:[{id:`generalInfo`,label:`Basic Info`},{id:`ingredients`,label:`Ingredients`},{id:`cooking`,label:`Cooking Steps`}].map(({id:n,label:r})=>{let i=e===n;return(0,I.jsx)(Ae,{type:`button`,role:`tab`,"aria-selected":i,$isActive:i,onClick:()=>t(n),children:(0,I.jsxs)(`span`,{children:[` `,r]})},n)})}),Me=o.button`
+`,je=({activeTab:e,onTabChange:t})=>(0,I.jsx)(ke,{role:`tablist`,children:[{id:`generalInfo`,label:`Basic Info`},{id:`ingredients`,label:`Ingredients`},{id:`cooking`,label:`Cooking Steps`}].map(({id:n,label:r})=>{let i=e===n;return(0,I.jsx)(Ae,{type:`button`,role:`tab`,"aria-selected":i,$isActive:i,onClick:()=>t(n),children:(0,I.jsxs)(`span`,{children:[` `,r]})},n)})}),Me=l.button`
   margin: 20px 0 20px auto;
 
   display: flex;
@@ -629,7 +629,7 @@ import{A as e,B as t,C as n,E as r,H as i,I as a,K as o,L as s,M as c,N as l,P a
       font-size: 1rem;
     }
   }
-`,X=({onTabChange:e,nextStep:t,nextStepName:n})=>(0,I.jsxs)(Me,{type:`button`,onClick:()=>e(t),children:[(0,I.jsxs)(`span`,{children:[` `,n]}),(0,I.jsx)(c,{"aria-hidden":`true`})]},t),Ne=o.header`
+`,X=({onTabChange:e,nextStep:t,nextStepName:n})=>(0,I.jsxs)(Me,{type:`button`,onClick:()=>e(t),children:[(0,I.jsxs)(`span`,{children:[` `,n]}),(0,I.jsx)(p,{"aria-hidden":`true`})]},t),Ne=l.header`
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 40px;
@@ -648,7 +648,7 @@ import{A as e,B as t,C as n,E as r,H as i,I as a,K as o,L as s,M as c,N as l,P a
   @media (min-width: ${({theme:e})=>e.breakpoints.desktop}) {
     align-items: flex-start;
   }
-`,Pe=({recipe:e,setRecipe:t})=>{let{user_id:n,id:r,recipe_name:i,description:a,servings:o,likes:s,image_url:c,cooking_time:l,tags:u=[],favorites:d=[]}=e,f=l===null?`-`:H(l);return(0,I.jsxs)(Ne,{children:[(0,I.jsx)(Ve,{id:r,servings:o,likes:s,recipe_name:i,cooking_time:f,image_url:c,favorites:d,setRecipe:t}),(0,I.jsx)(We,{id:r,user_id:n,recipe_name:i,cooking_time:f,description:a,tags:u})]})},Fe=o.div`
+`,Pe=({recipe:e,setRecipe:t})=>{let{user_id:n,id:r,recipe_name:i,description:a,servings:o,likes:s,image_url:c,cooking_time:l,tags:u=[],favorites:d=[]}=e,f=l===null?`-`:H(l);return(0,I.jsxs)(Ne,{children:[(0,I.jsx)(Ve,{id:r,servings:o,likes:s,recipe_name:i,cooking_time:f,image_url:c,favorites:d,setRecipe:t}),(0,I.jsx)(We,{id:r,user_id:n,recipe_name:i,cooking_time:f,description:a,tags:u})]})},Fe=l.div`
   position: relative;
   overflow: hidden;
 
@@ -726,7 +726,7 @@ import{A as e,B as t,C as n,E as r,H as i,I as a,K as o,L as s,M as c,N as l,P a
       }
     }
   }
-`,Ie=o.button`
+`,Ie=l.button`
   position: absolute;
   top: 10px;
   right: 10px;
@@ -769,9 +769,9 @@ import{A as e,B as t,C as n,E as r,H as i,I as a,K as o,L as s,M as c,N as l,P a
       height: 33px;
     }
   }
-`;function Z(e){return f({tag:`svg`,attr:{viewBox:`0 0 1024 1024`},child:[{tag:`path`,attr:{d:`M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm0 820c-205.4 0-372-166.6-372-372s166.6-372 372-372 372 166.6 372 372-166.6 372-372 372z`},child:[]},{tag:`path`,attr:{d:`M686.7 638.6L544.1 535.5V288c0-4.4-3.6-8-8-8H488c-4.4 0-8 3.6-8 8v275.4c0 2.6 1.2 5 3.3 6.5l165.4 120.6c3.6 2.6 8.6 1.8 11.2-1.7l28.6-39c2.6-3.7 1.8-8.7-1.8-11.2z`},child:[]}]})(e)}function Le(e){return f({tag:`svg`,attr:{fill:`currentColor`,viewBox:`0 0 16 16`},child:[{tag:`path`,attr:{d:`M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z`},child:[]}]})(e)}var Re=async(e,t)=>{let{error:n}=await _.from(`favorites`).insert({user_id:t,recipe_id:e});if(n)throw Error(h(n));let{data:r,error:i}=await _.from(`recipes`).select(`likes`).eq(`id`,e).single();if(i)throw Error(h(i));let{error:a}=await _.from(`recipes`).update({likes:(r.likes??0)+1}).eq(`id`,e);if(a)throw Error(h(a))},ze=async(e,t)=>{let{error:n}=await _.from(`favorites`).delete().eq(`user_id`,t).eq(`recipe_id`,e);if(n)throw Error(h(n));let{data:r,error:i}=await _.from(`recipes`).select(`likes`).eq(`id`,e).single();if(i)throw Error(h(i));let{error:a}=await _.from(`recipes`).update({likes:Math.max((r.likes??0)-1,0)}).eq(`id`,e);if(a)throw Error(h(a))},Be=async({currentUserId:e,currentPage:t,tag:n,searchQuery:r})=>{let a=(t-1)*12,o=a+11,s=_.from(`recipes`).select(`*,
+`;function Z(e){return t({tag:`svg`,attr:{viewBox:`0 0 1024 1024`},child:[{tag:`path`,attr:{d:`M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm0 820c-205.4 0-372-166.6-372-372s166.6-372 372-372 372 166.6 372 372-166.6 372-372 372z`},child:[]},{tag:`path`,attr:{d:`M686.7 638.6L544.1 535.5V288c0-4.4-3.6-8-8-8H488c-4.4 0-8 3.6-8 8v275.4c0 2.6 1.2 5 3.3 6.5l165.4 120.6c3.6 2.6 8.6 1.8 11.2-1.7l28.6-39c2.6-3.7 1.8-8.7-1.8-11.2z`},child:[]}]})(e)}function Le(e){return t({tag:`svg`,attr:{fill:`currentColor`,viewBox:`0 0 16 16`},child:[{tag:`path`,attr:{d:`M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z`},child:[]}]})(e)}var Re=async(e,t)=>{let{error:n}=await u.from(`favorites`).insert({user_id:t,recipe_id:e});if(n)throw Error(o(n));let{data:r,error:i}=await u.from(`recipes`).select(`likes`).eq(`id`,e).single();if(i)throw Error(o(i));let{error:a}=await u.from(`recipes`).update({likes:(r.likes??0)+1}).eq(`id`,e);if(a)throw Error(o(a))},ze=async(e,t)=>{let{error:n}=await u.from(`favorites`).delete().eq(`user_id`,t).eq(`recipe_id`,e);if(n)throw Error(o(n));let{data:r,error:i}=await u.from(`recipes`).select(`likes`).eq(`id`,e).single();if(i)throw Error(o(i));let{error:a}=await u.from(`recipes`).update({likes:Math.max((r.likes??0)-1,0)}).eq(`id`,e);if(a)throw Error(o(a))},Be=async({currentUserId:e,currentPage:t,tag:n,searchQuery:r})=>{let i=(t-1)*12,a=i+11,s=u.from(`recipes`).select(`*,
     favorites!inner(*)
-  `,{count:`exact`});n&&n!==`all`&&(s=s.contains(`tags`,[n])),r?.trim()&&(s=s.ilike(`recipe_name`,`%${r}%`));let{data:c,count:l,error:u}=await s.eq(`favorites.user_id`,e).order(`created_at`,{ascending:!1}).range(a,o);if(u)throw Error(h(u));return{recipes:c.map(e=>i(e)),totalRecipesQty:l??0}},Ve=({id:e,recipe_name:t,servings:n,cooking_time:i,image_url:a,favorites:o=[],likes:s=0,setRecipe:c})=>{let[l,u]=(0,Y.useState)(!1),{id:d}=S(E),f=a||M,p=o.some(e=>e.user_id===d);return(0,I.jsxs)(Fe,{children:[(0,I.jsx)(`img`,{src:f,alt:t??``,loading:`lazy`}),(0,I.jsx)(Ie,{onClick:async()=>{if(!l){if(!d){r.info(`Please log in previously`);return}u(!0);try{p?(await ze(e,d),c(e=>e&&{...e,favorites:(e.favorites??[]).filter(e=>e.user_id!==d),likes:(e.likes??0)-1})):(await Re(e,d),c(e=>e&&{...e,favorites:[...e.favorites??[],{user_id:d}],likes:(e.likes??0)+1}))}catch(e){r.error(h(e))}finally{u(!1)}}},disabled:l,children:p?(0,I.jsx)(k,{}):(0,I.jsx)(A,{})}),(0,I.jsxs)(`div`,{className:`badgesWrapper`,children:[(0,I.jsxs)(`span`,{className:`badge`,children:[(0,I.jsx)(Z,{"aria-hidden":`true`}),i]}),(0,I.jsxs)(`span`,{className:`badge`,children:[(0,I.jsx)(Le,{"aria-hidden":`true`}),n,` servings`]}),(0,I.jsxs)(`span`,{className:`badge`,children:[(0,I.jsx)(A,{"aria-hidden":`true`}),s,` likes`]})]})]})},He=o.div`
+  `,{count:`exact`});n&&n!==`all`&&(s=s.contains(`tags`,[n])),r?.trim()&&(s=s.ilike(`recipe_name`,`%${r}%`));let{data:c,count:l,error:d}=await s.eq(`favorites.user_id`,e).order(`created_at`,{ascending:!1}).range(i,a);if(d)throw Error(o(d));return{recipes:c.map(e=>g(e)),totalRecipesQty:l??0}},Ve=({id:e,recipe_name:t,servings:n,cooking_time:i,image_url:a,favorites:s=[],likes:c=0,setRecipe:l})=>{let[u,d]=(0,Y.useState)(!1),{id:f}=S(w),p=a||M,m=s.some(e=>e.user_id===f);return(0,I.jsxs)(Fe,{children:[(0,I.jsx)(`img`,{src:p,alt:t??``,loading:`lazy`}),(0,I.jsx)(Ie,{onClick:async()=>{if(!u){if(!f){r.info(`Please log in previously`);return}d(!0);try{m?(await ze(e,f),l(e=>e&&{...e,favorites:(e.favorites??[]).filter(e=>e.user_id!==f),likes:(e.likes??0)-1})):(await Re(e,f),l(e=>e&&{...e,favorites:[...e.favorites??[],{user_id:f}],likes:(e.likes??0)+1}))}catch(e){r.error(o(e))}finally{d(!1)}}},disabled:u,children:m?(0,I.jsx)(k,{}):(0,I.jsx)(A,{})}),(0,I.jsxs)(`div`,{className:`badgesWrapper`,children:[(0,I.jsxs)(`span`,{className:`badge`,children:[(0,I.jsx)(Z,{"aria-hidden":`true`}),i]}),(0,I.jsxs)(`span`,{className:`badge`,children:[(0,I.jsx)(Le,{"aria-hidden":`true`}),n,` servings`]}),(0,I.jsxs)(`span`,{className:`badge`,children:[(0,I.jsx)(A,{"aria-hidden":`true`}),c,` likes`]})]})]})},He=l.div`
   display: flex;
   flex-direction: column;
   gap: 25px;
@@ -886,7 +886,7 @@ import{A as e,B as t,C as n,E as r,H as i,I as a,K as o,L as s,M as c,N as l,P a
 
     text-align: right;
   }
-`,Q=o.div`
+`,Q=l.div`
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -898,7 +898,7 @@ import{A as e,B as t,C as n,E as r,H as i,I as a,K as o,L as s,M as c,N as l,P a
     align-items: center;
     justify-content: space-between;
   }
-`,Ue=o.div`
+`,Ue=l.div`
   display: flex;
   align-items: center;
   justify-content: flex-start;
@@ -966,7 +966,7 @@ import{A as e,B as t,C as n,E as r,H as i,I as a,K as o,L as s,M as c,N as l,P a
       opacity: 1;
     }
   }
-`,We=({id:e,user_id:t,recipe_name:n,cooking_time:i,description:a,tags:o})=>{let s=y(),c=d(),{id:l}=S(E),u=l===t,f=e=>{let t=C.find(t=>t.value===e.toLowerCase());return t?t.icon:null},p=async(e,t)=>{try{await re(e,t),r.success(`Recipe deleted successfully.`),c(`/my-recipes`)}catch(e){console.error(h(e)),r.error(`Failed to delete the recipe. Please try again.`)}};return(0,I.jsxs)(He,{children:[(0,I.jsxs)(Q,{children:[(0,I.jsx)(`h1`,{children:n}),u&&(0,I.jsxs)(Ue,{children:[(0,I.jsx)(v,{className:`actionsItem edit`,to:`/my-recipes/${e}/edit`,state:s.state,"aria-label":`Edit recipe`,children:(0,I.jsx)(b,{"aria-hidden":`true`})}),(0,I.jsx)(`button`,{className:`actionsItem delete`,type:`button`,onClick:()=>p(e,l),"aria-label":`Delete recipe`,children:(0,I.jsx)(j,{"aria-hidden":`true`})})]})]}),(0,I.jsx)(`p`,{className:`description`,children:a}),(0,I.jsxs)(`span`,{className:`cookingTimeMain`,children:[(0,I.jsx)(Z,{className:`accent`,size:22,"aria-hidden":`true`}),(0,I.jsx)(`span`,{children:` Prep time:`}),(0,I.jsx)(`span`,{className:`accent`,children:i})]}),(0,I.jsx)(`ul`,{className:`tagsList`,children:o?.map(e=>(0,I.jsxs)(`li`,{children:[f(e),(0,I.jsx)(`span`,{children:e.toUpperCase()})]},e))})]})};function Ge(e){return f({tag:`svg`,attr:{viewBox:`0 0 512 512`},child:[{tag:`path`,attr:{d:`M255 22.31c-21.2 0-40.5 10.78-50.5 27.63l-4.4 7.42-7.6-4.08c-7.1-3.85-15.2-5.89-23.3-5.89-28.3 0-51.3 23.57-51.3 53.21 0 26.5 18.6 48.6 43.5 52.6l7.6 1.2v53.4c57.9-11.1 116-11.6 174 0v-69.7l4.8-2.6c15.7-8.3 26.1-26.1 26.1-46.15 0-28.8-20.7-51.12-45.4-51.12-6.5 0-13 1.61-18.9 4.72l-6.2 3.2-4.6-5.09C288 29.29 272 22.31 255 22.31zm1 194.79c-25.6 0-51.1 2.4-76.7 7-.9 6-1.3 12.2-1.3 18.6 0 29 9.2 55.2 23.6 73.7 14.4 18.5 33.5 29.3 54.4 29.3s40-10.8 54.4-29.3c14.4-18.5 23.6-44.7 23.6-73.7 0-6.4-.5-12.7-1.3-18.7-25.6-4.7-51.1-7-76.7-6.9zM208.7 348l-89.2 29.7-27.98 112H321.6L307.1 388l17.8-2.6 14.9 104.3h80.7l-28-112-89.2-29.7c-13.8 9.9-30 15.7-47.3 15.7-17.3 0-33.5-5.8-47.3-15.7zm69.3 52.7a9.999 9.999 0 0 1 10 10 9.999 9.999 0 0 1-10 10 9.999 9.999 0 0 1-10-10 9.999 9.999 0 0 1 10-10zm7 46a10 10 0 0 1 10 10 10 10 0 0 1-10 10 10 10 0 0 1-10-10 10 10 0 0 1 10-10z`},child:[]}]})(e)}var Ke=o.div`
+`,We=({id:t,user_id:n,recipe_name:i,cooking_time:a,description:s,tags:c})=>{let l=e(),u=b(),{id:d}=S(w),p=d===n,m=e=>{let t=f.find(t=>t.value===e.toLowerCase());return t?t.icon:null},h=async(e,t)=>{try{await re(e,t),r.success(`Recipe deleted successfully.`),u(`/my-recipes`)}catch(e){console.error(o(e)),r.error(`Failed to delete the recipe. Please try again.`)}};return(0,I.jsxs)(He,{children:[(0,I.jsxs)(Q,{children:[(0,I.jsx)(`h1`,{children:i}),p&&(0,I.jsxs)(Ue,{children:[(0,I.jsx)(v,{className:`actionsItem edit`,to:`/my-recipes/${t}/edit`,state:l.state,"aria-label":`Edit recipe`,children:(0,I.jsx)(D,{"aria-hidden":`true`})}),(0,I.jsx)(`button`,{className:`actionsItem delete`,type:`button`,onClick:()=>h(t,d),"aria-label":`Delete recipe`,children:(0,I.jsx)(j,{"aria-hidden":`true`})})]})]}),(0,I.jsx)(`p`,{className:`description`,children:s}),(0,I.jsxs)(`span`,{className:`cookingTimeMain`,children:[(0,I.jsx)(Z,{className:`accent`,size:22,"aria-hidden":`true`}),(0,I.jsx)(`span`,{children:` Prep time:`}),(0,I.jsx)(`span`,{className:`accent`,children:a})]}),(0,I.jsx)(`ul`,{className:`tagsList`,children:c?.map(e=>(0,I.jsxs)(`li`,{children:[m(e),(0,I.jsx)(`span`,{children:e.toUpperCase()})]},e))})]})};function Ge(e){return t({tag:`svg`,attr:{viewBox:`0 0 512 512`},child:[{tag:`path`,attr:{d:`M255 22.31c-21.2 0-40.5 10.78-50.5 27.63l-4.4 7.42-7.6-4.08c-7.1-3.85-15.2-5.89-23.3-5.89-28.3 0-51.3 23.57-51.3 53.21 0 26.5 18.6 48.6 43.5 52.6l7.6 1.2v53.4c57.9-11.1 116-11.6 174 0v-69.7l4.8-2.6c15.7-8.3 26.1-26.1 26.1-46.15 0-28.8-20.7-51.12-45.4-51.12-6.5 0-13 1.61-18.9 4.72l-6.2 3.2-4.6-5.09C288 29.29 272 22.31 255 22.31zm1 194.79c-25.6 0-51.1 2.4-76.7 7-.9 6-1.3 12.2-1.3 18.6 0 29 9.2 55.2 23.6 73.7 14.4 18.5 33.5 29.3 54.4 29.3s40-10.8 54.4-29.3c14.4-18.5 23.6-44.7 23.6-73.7 0-6.4-.5-12.7-1.3-18.7-25.6-4.7-51.1-7-76.7-6.9zM208.7 348l-89.2 29.7-27.98 112H321.6L307.1 388l17.8-2.6 14.9 104.3h80.7l-28-112-89.2-29.7c-13.8 9.9-30 15.7-47.3 15.7-17.3 0-33.5-5.8-47.3-15.7zm69.3 52.7a9.999 9.999 0 0 1 10 10 9.999 9.999 0 0 1-10 10 9.999 9.999 0 0 1-10-10 9.999 9.999 0 0 1 10-10zm7 46a10 10 0 0 1 10 10 10 10 0 0 1-10 10 10 10 0 0 1-10-10 10 10 0 0 1 10-10z`},child:[]}]})(e)}var Ke=l.div`
   display: grid;
   grid-template-columns: minmax(0px, 1fr);
 
@@ -1017,7 +1017,7 @@ import{A as e,B as t,C as n,E as r,H as i,I as a,K as o,L as s,M as c,N as l,P a
       }
     }
   }
-`,$=o.div`
+`,$=l.div`
   width: 100%;
   padding: 30px;
 
@@ -1065,7 +1065,7 @@ import{A as e,B as t,C as n,E as r,H as i,I as a,K as o,L as s,M as c,N as l,P a
       height: 40px;
     }
   }
-`,qe=o.ul`
+`,qe=l.ul`
   padding: 0;
   margin: 0;
 
@@ -1105,7 +1105,7 @@ import{A as e,B as t,C as n,E as r,H as i,I as a,K as o,L as s,M as c,N as l,P a
       font-size: 1.1rem;
     }
   }
-`,Je=o.ul`
+`,Je=l.ul`
   padding: 0;
   margin: 0;
 
@@ -1173,7 +1173,7 @@ import{A as e,B as t,C as n,E as r,H as i,I as a,K as o,L as s,M as c,N as l,P a
       }
     }
   }
-`,Ye=({ingredients:e,instructions:t,tips:n})=>(0,I.jsxs)(Ke,{children:[(0,I.jsxs)($,{className:`ingredientsAndTips`,children:[(0,I.jsxs)(`h3`,{children:[(0,I.jsx)(u,{"aria-hidden":`true`}),`Ingredients`]}),(0,I.jsx)(qe,{children:e.map(({name:e,amount:t,unit:n},r)=>(0,I.jsxs)(`li`,{children:[(0,I.jsx)(`span`,{className:`dot`,children:`•`}),(0,I.jsx)(`span`,{className:`ingredient`,children:e}),(0,I.jsxs)(`span`,{className:`ingredient`,children:[t,` `,n]})]},r))}),(0,I.jsxs)(`p`,{className:`tips`,children:[(0,I.jsx)(w,{"aria-hidden":`true`}),(0,I.jsxs)(`span`,{children:[n,` `]})]})]}),(0,I.jsxs)($,{className:`preparingSteps`,children:[(0,I.jsxs)(`h3`,{children:[(0,I.jsx)(Ge,{"aria-hidden":`true`}),`Instructions`]}),(0,I.jsx)(Je,{children:t.map(({step:e,text:t},n)=>(0,I.jsxs)(`li`,{children:[(0,I.jsxs)(`span`,{className:`step`,children:[e,`.`]}),(0,I.jsx)(`span`,{className:`text`,children:t})]},n))})]})]}),Xe=o.div`
+`,Ye=({ingredients:e,instructions:t,tips:n})=>(0,I.jsxs)(Ke,{children:[(0,I.jsxs)($,{className:`ingredientsAndTips`,children:[(0,I.jsxs)(`h3`,{children:[(0,I.jsx)(c,{"aria-hidden":`true`}),`Ingredients`]}),(0,I.jsx)(qe,{children:e.map(({name:e,amount:t,unit:n},r)=>(0,I.jsxs)(`li`,{children:[(0,I.jsx)(`span`,{className:`dot`,children:`•`}),(0,I.jsx)(`span`,{className:`ingredient`,children:e}),(0,I.jsxs)(`span`,{className:`ingredient`,children:[t,` `,n]})]},r))}),(0,I.jsxs)(`p`,{className:`tips`,children:[(0,I.jsx)(x,{"aria-hidden":`true`}),(0,I.jsxs)(`span`,{children:[n,` `]})]})]}),(0,I.jsxs)($,{className:`preparingSteps`,children:[(0,I.jsxs)(`h3`,{children:[(0,I.jsx)(Ge,{"aria-hidden":`true`}),`Instructions`]}),(0,I.jsx)(Je,{children:t.map(({step:e,text:t},n)=>(0,I.jsxs)(`li`,{children:[(0,I.jsxs)(`span`,{className:`step`,children:[e,`.`]}),(0,I.jsx)(`span`,{className:`text`,children:t})]},n))})]})]}),Xe=l.div`
   display: flex;
   flex-direction: column;
   gap: 30px;
