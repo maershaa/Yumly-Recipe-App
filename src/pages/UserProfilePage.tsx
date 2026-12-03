@@ -32,8 +32,7 @@ const UserProfilePage = () => {
     const { likes, totalUserRecipes, favoriteRecipesQty } =
       await getUserInfo(id);
 
-    if (!likes) return;
-    const likesQty = likes.reduce((acc, currentEl) => {
+    const likesQty = (likes ?? []).reduce((acc, currentEl) => {
       return acc + currentEl.likes;
     }, 0);
 

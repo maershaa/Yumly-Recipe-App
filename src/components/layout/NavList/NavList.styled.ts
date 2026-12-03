@@ -11,8 +11,13 @@ export const NavListComponent = styled.ul`
     align-items: center;
     flex-direction: row;
     justify-content: space-between;
+    flex-wrap: wrap;
 
     gap: 15px;
+  }
+
+  @media (min-width: ${({ theme }) => theme.breakpoints.desktop}) {
+    flex-wrap: nowrap;
   }
 
   li a {

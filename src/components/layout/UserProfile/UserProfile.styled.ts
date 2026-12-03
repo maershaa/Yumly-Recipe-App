@@ -88,6 +88,7 @@ export const UserMenu = styled.div`
   }
 
   .logoutBtn {
+    margin-left: auto;
     border: 1px solid ${({ theme }) => theme.colors.border};
     border-radius: ${({ theme }) => theme.radii.md};
     background-color: transparent;
@@ -102,6 +103,10 @@ export const UserMenu = styled.div`
     &:focus-visible {
       outline: 2px solid ${({ theme }) => theme.colors.danger};
       outline-offset: 3px;
+    }
+
+    @media (min-width: ${({ theme }) => theme.breakpoints.desktop}) {
+      margin-left: 30px;
     }
   }
 `;
