@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import {
   Logo,
@@ -15,6 +15,7 @@ import {
 
 import { RxHamburgerMenu } from 'react-icons/rx';
 import { IoMdClose } from 'react-icons/io';
+import { useLocation } from 'react-router-dom';
 
 interface MobileNavigationProps {
   name: string;
@@ -29,6 +30,12 @@ const MobileNavigation = ({
 }: MobileNavigationProps) => {
   const [menuOpen, setMenuOpen] = useState(false);
 
+  const location = useLocation();
+
+  useEffect(() => {
+    setMenuOpen(false); //Нужно чтобы при изменение URL автоматическо закрывалось меню навигации
+  }, [location]);
+
   const handleBurgerMenuClick = () => {
     setMenuOpen(true);
   };
@@ -38,7 +45,7 @@ const MobileNavigation = ({
   };
 
   return (
-    <ResponsiveNavigationWrapper>
+    <ResponsiveNavigationWrapper $menuOpen={menuOpen}>
       {!menuOpen ? (
         <BurgerMenu>
           <Logo />

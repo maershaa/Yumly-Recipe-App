@@ -1,8 +1,14 @@
 import styled from 'styled-components';
 
-export const ResponsiveNavigationWrapper = styled.div`
+interface ResponsiveNavigationWrapperProps {
+  $menuOpen: boolean;
+}
+
+export const ResponsiveNavigationWrapper = styled.div<ResponsiveNavigationWrapperProps>`
   position: relative;
-  height: 100%;
+
+  height: ${({ $menuOpen }) => ($menuOpen ? 'calc(100dvh - 80px)' : '100%')};
+
   width: 100%;
   display: flex;
   flex-direction: column;
