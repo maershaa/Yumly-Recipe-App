@@ -82,12 +82,12 @@ export const InfoCard = styled.div`
     color: ${({ theme }) => theme.colors.textSecondary};
   }
 
-  .actionButton {
+  .resetPassword {
     padding: 8px 12px;
+
     border: 1px solid ${({ theme }) => theme.colors.danger};
     border-radius: ${({ theme }) => theme.radii.md};
     background-color: transparent;
-
     color: ${({ theme }) => theme.colors.textPrimary};
     font: inherit;
 
@@ -96,6 +96,29 @@ export const InfoCard = styled.div`
     &:hover {
       background-color: ${({ theme }) => theme.colors.dangerHover};
       box-shadow: ${({ theme }) => theme.colors.hoverShadowDanger};
+    }
+  }
+
+  .logoutBtn {
+    padding: 8px 12px;
+
+    border: 1px solid ${({ theme }) => theme.colors.border};
+    border-radius: ${({ theme }) => theme.radii.md};
+    background-color: transparent;
+    color: ${({ theme }) => theme.colors.textSecondary};
+    font: inherit;
+
+    transition: ${({ theme }) => theme.transitions.main};
+
+    &:hover {
+      color: ${({ theme }) => theme.colors.danger};
+      border-color: ${({ theme }) => theme.colors.dangerHover};
+      background-color: ${({ theme }) => theme.colors.surface};
+    }
+
+    &:focus-visible {
+      outline: 2px solid ${({ theme }) => theme.colors.danger};
+      outline-offset: 3px;
     }
   }
 `;

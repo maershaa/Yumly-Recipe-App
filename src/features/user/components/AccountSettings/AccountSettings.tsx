@@ -1,10 +1,16 @@
 import { useContext } from 'react';
 import { Link } from 'react-router-dom';
 import { ThemeContext } from '@/context';
+import { toast } from 'sonner';
+
+import { useAppDispatch } from '@/app/redux/hooks';
+import { logOutUser } from '@/app/redux/auth/operations';
+import { getErrorMessage } from '@/utils';
 
 import { IoSettingsOutline } from 'react-icons/io5';
 import { FaSun } from 'react-icons/fa';
 import { ImBlocked } from 'react-icons/im';
+import { LuLogOut } from 'react-icons/lu';
 
 import {
   AccountSettingsSection,
@@ -24,6 +30,18 @@ export const AccountSettings = () => {
     // toggleTheme
   } = context;
 
+  const dispatch = useAppDispatch();
+
+  const onLogOutClick = async () => {
+    try {
+      await dispatch(logOutUser()).unwrap();
+      toast.success('You are successfully logged out');
+    } catch (error) {
+      toast.error('Failed to log out');
+      console.error(getErrorMessage(error));
+    }
+  };
+
   return (
     <AccountSettingsSection>
       <SectionHeader>
@@ -42,15 +60,24 @@ export const AccountSettings = () => {
         </div>
 
         <div className="settingRow">
-          <ImBlocked className="settingIcon resetPassword" aria-hidden="true" />
+          <ImBlocked className="settingIcon" aria-hidden="true" />
           <span className="settingLabel">Password </span>
           <Link
-            className="actionButton"
+            className="resetPassword"
             to="/update-password"
             state={{ from: 'settings' }}
           >
             {'Change password'}
           </Link>
+        </div>
+
+        <div className="settingRow">
+          <LuLogOut className="settingIcon logoutIcon" aria-hidden="true" />
+          <span className="settingLabel">Account</span>
+
+          <button type="button" className="logoutBtn" onClick={onLogOutClick}>
+            Log out
+          </button>
         </div>
       </InfoCard>
     </AccountSettingsSection>
