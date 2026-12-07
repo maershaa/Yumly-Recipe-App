@@ -3,6 +3,7 @@
 <p align="center">
 
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)
 ![Redux Toolkit](https://img.shields.io/badge/Redux%20Toolkit-2.x-764ABC?logo=redux&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
 ![Supabase](https://img.shields.io/badge/Supabase-Backend-3ECF8E?logo=supabase&logoColor=white)
@@ -15,6 +16,8 @@
 <p align="center">
   <a href="https://maershaa.github.io/Yumly-Recipe-App/"><b>🚀 Live Demo</b></a>
 </p>
+
+🇷🇺 [Читать на русском](./README.ru.md)
 
 ---
 
@@ -42,6 +45,7 @@ The backend runs entirely on **Supabase**: PostgreSQL, Auth, Storage, and Row Le
 
 - Registration with email verification
 - Login / logout
+- Password reset via email
 - Persistent session (auto-restored on page reload)
 - Protected and public-only routes
 
@@ -52,6 +56,7 @@ The backend runs entirely on **Supabase**: PostgreSQL, Auth, Storage, and Row Le
 - Upload a recipe photo
 - Add/remove recipes to **Favorites**
 - Manage your personal recipe collection ("My Recipes")
+- Personal profile page
 - Auto-calculated difficulty level, based on cooking time
 - Client-side form validation with inline error messages
 
@@ -61,9 +66,9 @@ The backend runs entirely on **Supabase**: PostgreSQL, Auth, Storage, and Row Le
 
 **Frontend**
 
-- React 19
+- React 19 + **TypeScript**
 - Redux Toolkit — global state (auth, recipes)
-- React Router v7 — routing, protected/public route guards
+- React Router v7 — routing, protected/public route guards, lazy-loaded pages
 - Styled Components — theming (light/dark), component styles
 - Vite — build tool & dev server
 - React Icons, Sonner (toast notifications), React Spinners
@@ -72,14 +77,14 @@ The backend runs entirely on **Supabase**: PostgreSQL, Auth, Storage, and Row Le
 
 - Supabase
   - PostgreSQL — data storage
-  - Supabase Auth — registration, login, email verification, sessions
+  - Supabase Auth — registration, login, email verification, password reset, sessions
   - Supabase Storage — recipe image uploads
   - Row Level Security (RLS) — users can only modify their own recipes
 
 **Tooling**
 
-- ESLint (flat config) — code quality
-- GitHub Pages + `gh-pages` — deployment
+- ESLint (flat config) + `typescript-eslint` — code quality
+- GitHub Pages + `gh-pages` — deployment (with a `404.html` redirect for SPA routing)
 
 ---
 
@@ -123,6 +128,28 @@ This structure keeps business logic isolated per domain, makes it easy to find r
 
 ---
 
+## 🧭 Routing
+
+| Route                   | Access  | Description                    |
+| ----------------------- | ------- | ------------------------------ |
+| `/`                     | Public  | Home page                      |
+| `/recipes`              | Public  | All recipes with search/filter |
+| `/recipes/:recipeId`    | Public  | Recipe details                 |
+| `/auth/login`           | Guests  | Login                          |
+| `/auth/register`        | Guests  | Registration                   |
+| `/auth/verify-email`    | Guests  | Email verification             |
+| `/auth/reset-password`  | Guests  | Request a password reset       |
+| `/reset-password-sent`  | Public  | Reset email sent confirmation  |
+| `/update-password`      | Public  | Set a new password             |
+| `/my-recipes`           | Private | Your recipes                   |
+| `/my-recipes/favorites` | Private | Your favorite recipes          |
+| `/my-recipes/new`       | Private | Create a recipe                |
+| `/my-recipes/:id/edit`  | Private | Edit a recipe                  |
+| `/:userName`            | Private | User profile                   |
+| `*`                     | Public  | 404 page                       |
+
+---
+
 ## 🗄 Data Model
 
 Each recipe stored in Supabase includes:
@@ -154,6 +181,8 @@ VITE_SUPABASE_URL=your_project_url
 VITE_SUPABASE_ANON_KEY=your_anon_key
 ```
 
+> The Supabase `anon` key is designed to be public: access to data is controlled by Row Level Security policies, not by hiding the key. Never put the `service_role` key in the client.
+
 Start the dev server:
 
 ```bash
@@ -164,25 +193,22 @@ npm run dev
 
 ## 📜 Available Scripts
 
-| Script            | Description                               |
-| ----------------- | ----------------------------------------- |
-| `npm run dev`     | Starts the local dev server               |
-| `npm run build`   | Builds the app for production             |
-| `npm run preview` | Serves the production build locally       |
-| `npm run lint`    | Runs ESLint                               |
-| `npm run deploy`  | Deploys the `dist` folder to GitHub Pages |
+| Script               | Description                               |
+| -------------------- | ----------------------------------------- |
+| `npm run dev`        | Starts the local dev server               |
+| `npm run build`      | Builds the app for production             |
+| `npm run preview`    | Serves the production build locally       |
+| `npm run lint`       | Runs ESLint                               |
+| `npm run type-check` | Runs the TypeScript compiler (no emit)    |
+| `npm run deploy`     | Deploys the `dist` folder to GitHub Pages |
 
 ---
 
-## 🔮 Possible Improvements
+## ⚠️ Known Limitations
 
-- TypeScript migration
-- Pagination / infinite scroll for recipe lists
-- User profiles & public author pages
-- Comments and ratings
-- Recipe collections
-- Internationalization (i18n)
-- Unit & integration tests
+- The demo runs on the Supabase free tier. After a period of inactivity the project may be paused, so the first load can be slow or data may be temporarily unavailable.
+- Verification and password-reset emails are sent via Supabase's default email service, which has strict rate limits, so they may be delayed.
+- GitHub Pages has no server-side routing; deep links work through a `404.html` redirect, which causes a brief extra redirect on direct page loads.
 
 ---
 

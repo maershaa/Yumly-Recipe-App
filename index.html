@@ -2,9 +2,48 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Yumly — Create, Save & Discover Recipes</title>
+    <meta
+      name="description"
+      content="Yumly is a recipe app to create, store and discover cooking recipes. Search and filter by cuisine, category and tags, save favorites and share your own dishes."
+    />
+    <meta name="author" content="Valeriia Yefremova" />
+
+    <!-- Цвет адресной строки на телефоне-->
+    <meta name="theme-color" content="#7ab04c" />
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-    <!-- Подключаем шрифты -->
+    <!-- Open Graph: превью ссылки в LinkedIn, Telegram, Slack и т.д. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Yumly" />
+    <meta
+      property="og:title"
+      content="Yumly — Create, Save & Discover Recipes"
+    />
+    <meta
+      property="og:description"
+      content="Create, store and discover cooking recipes. Built with React, Redux Toolkit and Supabase."
+    />
+    <meta
+      property="og:url"
+      content="https://maershaa.github.io/Yumly-Recipe-App/"
+    />
+
+    <meta
+      property="og:image"
+      content="https://maershaa.github.io/Yumly-Recipe-App/og-image.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Yumly recipe app preview" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Шрифты -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -12,12 +51,9 @@
       rel="stylesheet"
     />
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Yumly</title>
-
     <!--
       GitHub Pages не поддерживает SPA-маршрутизацию напрямую.
-      При открытии динамического URL (например, /Lerka2) сервер возвращает 404.html,
+      При открытии динамического URL (например, /recipes/123 или ссылка на профиль пользователя /Lerka222) сервер возвращает 404.html,
       который перенаправляет пользователя на главную страницу, сохраняя исходный путь
       в параметре `p`.
 
@@ -25,19 +61,20 @@
       чтобы BrowserRouter мог определить нужный маршрут.
     -->
     <script>
-      const params = new URLSearchParams(window.location.search);
-      const redirectPath = params.get('p');
+      (function () {
+        const params = new URLSearchParams(window.location.search);
+        const redirectPath = params.get('p');
 
-      // Возвращаем исходный URL, убирая служебный параметр `p`.
-      // replaceState изменяет адрес без перезагрузки страницы.
-      if (redirectPath) {
-        window.history.replaceState(null, '', redirectPath);
-      }
+        // replaceState меняет адрес без перезагрузки страницы
+        if (redirectPath) {
+          window.history.replaceState(null, '', redirectPath);
+        }
+      })();
     </script>
-    <!-- конец части кода, которая вставлена для корректной маршрутизации на GitHub Pages -->
+    <!-- конец части кода для маршрутизации на GitHub Pages -->
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="./src/app/main.tsx"></script>
+    <script type="module" src="/src/app/main.tsx"></script>
   </body>
 </html>

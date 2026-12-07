@@ -3,6 +3,7 @@
 <p align="center">
 
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)
 ![Redux Toolkit](https://img.shields.io/badge/Redux%20Toolkit-2.x-764ABC?logo=redux&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
 ![Supabase](https://img.shields.io/badge/Supabase-Backend-3ECF8E?logo=supabase&logoColor=white)
@@ -16,7 +17,7 @@
   <a href="https://maershaa.github.io/Yumly-Recipe-App/"><b>🚀 Live Demo</b></a>
 </p>
 
-_[Read this in English](./README.md)_
+🇬🇧 [Read in English](./README.md)
 
 ---
 
@@ -44,6 +45,7 @@ _[Read this in English](./README.md)_
 
 - Регистрация с подтверждением email
 - Вход / выход
+- Сброс пароля по email
 - Сохранение сессии (авто-восстановление после перезагрузки страницы)
 - Защищённые и «только для гостей» роуты
 
@@ -54,6 +56,7 @@ _[Read this in English](./README.md)_
 - Загрузка фотографии блюда
 - Добавление/удаление рецептов в **избранное**
 - Управление своей коллекцией рецептов («Мои рецепты»)
+- Личная страница профиля
 - Автоматический расчёт сложности рецепта по времени готовки
 - Валидация форм на клиенте с подсказками об ошибках
 
@@ -63,9 +66,9 @@ _[Read this in English](./README.md)_
 
 **Frontend**
 
-- React 19
+- React 19 + **TypeScript**
 - Redux Toolkit — глобальное состояние (auth, recipes)
-- React Router v7 — маршрутизация, защита приватных/публичных роутов
+- React Router v7 — маршрутизация, защита приватных/публичных роутов, lazy-загрузка страниц
 - Styled Components — тема (светлая/тёмная), стилизация компонентов
 - Vite — сборка и dev-сервер
 - React Icons, Sonner (тост-уведомления), React Spinners
@@ -74,14 +77,14 @@ _[Read this in English](./README.md)_
 
 - Supabase
   - PostgreSQL — хранение данных
-  - Supabase Auth — регистрация, вход, подтверждение email, сессии
+  - Supabase Auth — регистрация, вход, подтверждение email, сброс пароля, сессии
   - Supabase Storage — загрузка изображений рецептов
   - Row Level Security (RLS) — пользователь может редактировать только свои рецепты
 
 **Инструменты**
 
-- ESLint (flat config) — контроль качества кода
-- GitHub Pages + `gh-pages` — деплой
+- ESLint (flat config) + `typescript-eslint` — контроль качества кода
+- GitHub Pages + `gh-pages` — деплой (с редиректом через `404.html` для SPA-роутинга)
 
 ---
 
@@ -125,6 +128,28 @@ src
 
 ---
 
+## 🧭 Роутинг
+
+| Маршрут                 | Доступ         | Описание                     |
+| ----------------------- | -------------- | ---------------------------- |
+| `/`                     | Все            | Главная страница             |
+| `/recipes`              | Все            | Все рецепты, поиск и фильтры |
+| `/recipes/:recipeId`    | Все            | Детали рецепта               |
+| `/auth/login`           | Только гости   | Вход                         |
+| `/auth/register`        | Только гости   | Регистрация                  |
+| `/auth/verify-email`    | Только гости   | Подтверждение email          |
+| `/auth/reset-password`  | Только гости   | Запрос на сброс пароля       |
+| `/reset-password-sent`  | Все            | Письмо для сброса отправлено |
+| `/update-password`      | Все            | Установка нового пароля      |
+| `/my-recipes`           | Авторизованные | Мои рецепты                  |
+| `/my-recipes/favorites` | Авторизованные | Избранные рецепты            |
+| `/my-recipes/new`       | Авторизованные | Создание рецепта             |
+| `/my-recipes/:id/edit`  | Авторизованные | Редактирование рецепта       |
+| `/:userName`            | Авторизованные | Профиль пользователя         |
+| `*`                     | Все            | Страница 404                 |
+
+---
+
 ## 🗄 Модель данных
 
 Каждый рецепт в Supabase содержит:
@@ -156,6 +181,8 @@ VITE_SUPABASE_URL=your_project_url
 VITE_SUPABASE_ANON_KEY=your_anon_key
 ```
 
+> Ключ `anon` в Supabase предназначен для публичного использования: доступ к данным контролируют политики Row Level Security, а не скрытие ключа. Ключ `service_role` в клиент добавлять нельзя.
+
 Запустите dev-сервер:
 
 ```bash
@@ -166,25 +193,22 @@ npm run dev
 
 ## 📜 Доступные скрипты
 
-| Скрипт            | Описание                             |
-| ----------------- | ------------------------------------ |
-| `npm run dev`     | Запускает локальный dev-сервер       |
-| `npm run build`   | Собирает production-версию           |
-| `npm run preview` | Локально запускает production-сборку |
-| `npm run lint`    | Запускает ESLint                     |
-| `npm run deploy`  | Деплоит папку `dist` на GitHub Pages |
+| Скрипт               | Описание                               |
+| -------------------- | -------------------------------------- |
+| `npm run dev`        | Запускает локальный dev-сервер         |
+| `npm run build`      | Собирает production-версию             |
+| `npm run preview`    | Локально запускает production-сборку   |
+| `npm run lint`       | Запускает ESLint                       |
+| `npm run type-check` | Проверка типов TypeScript (без сборки) |
+| `npm run deploy`     | Деплоит папку `dist` на GitHub Pages   |
 
 ---
 
-## 🔮 Возможные улучшения
+## ⚠️ Известные ограничения
 
-- Миграция на TypeScript
-- Пагинация / бесконечная прокрутка списков рецептов
-- Профили пользователей и публичные страницы авторов
-- Комментарии и рейтинги
-- Подборки рецептов
-- Интернационализация (i18n)
-- Юнит- и интеграционные тесты
+- Демо работает на бесплатном тарифе Supabase. После периода неактивности проект может быть приостановлен, поэтому первая загрузка бывает медленной, а данные временно недоступными.
+- Письма подтверждения и сброса пароля отправляются через стандартный почтовый сервис Supabase с жёсткими лимитами, поэтому могут приходить с задержкой.
+- У GitHub Pages нет серверной маршрутизации: прямые ссылки работают через редирект `404.html`, из-за чего при прямом открытии страницы происходит короткий дополнительный редирект.
 
 ---
 
